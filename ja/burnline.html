@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- 생성 파일: scripts/build-i18n-pages.cjs 가 /burnline.html 와 i18n-content.json 으로 만든다. 직접 고치지 말 것. -->
+<html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Burnline | ローカルファーストの AI コスト追跡と予算上限</title>
+  <meta name="description" content="AI トークンの支出をモデル別・日別に確認し、月ごとの上限を設定できます。プロンプトは手元のマシンから出ません。ウェイティングリスト受付中で、まだ販売していません。">
+  <link rel="canonical" href="https://hwemo-chung.github.io/ja/burnline.html"><link rel="alternate" hreflang="en" href="https://hwemo-chung.github.io/burnline.html"><link rel="alternate" hreflang="ja" href="https://hwemo-chung.github.io/ja/burnline.html"><link rel="alternate" hreflang="x-default" href="https://hwemo-chung.github.io/burnline.html">
+  <!-- i18n-alternates -->
+    
+    
+    
+    <!-- /i18n-alternates -->
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hwemo-chung.github.io/ja/burnline.html">
+  <meta property="og:title" content="Burnline | ローカルファーストの AI コスト追跡"><meta property="og:locale" content="ja_JP"><meta property="og:locale:alternate" content="en_US">
+  <meta property="og:description" content="マシン上の AI 使用ログを読み取り、月次予算に対するモデル別および日別のコストを表示します。">
+  
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Burnline">
+  <meta name="twitter:description" content="AI の支出をモデル別・日別にまとめる、ローカルファーストのレポート。ウェイティングリスト受付中。">
+  <link rel="stylesheet" href="/sales/tokens.css">
+  <link rel="stylesheet" href="/sales/components.css">
+  <link rel="stylesheet" href="/sales/product-extras.css">
+  <link rel="stylesheet" href="/sales/site-unified.css">
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3498371918924514" crossorigin="anonymous"></script>
+  <meta property="og:site_name" content="Lumos">
+  <meta property="og:image" content="https://hwemo-chung.github.io/assets/og-lumos.png">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+</head>
+<body class="ls">
+  <a class="ls-skip" href="#main" data-i18n="common.skip">本文へ移動</a>
+  <nav class="ls-nav" data-i18n-aria-label="common.mainNav" aria-label="メインナビゲーション">
+    <div class="ls-nav__inner">
+      <a class="ls-brand" href="/ja/">Lumos</a>
+      <ul>
+        <li><a href="/ja/" data-i18n="nav.home">ホーム</a></li>
+        <li><a href="/ja/sales/" data-i18n="nav.sales">サービス</a></li>
+        <li><a href="/ja/offers/" data-i18n="nav.offers">商品</a></li>
+        <li><a href="/ja/cordova.html" data-i18n="nav.diagnosis">診断</a></li>
+        <li><a href="/ja/retainer.html" data-i18n="nav.retainer">保守</a></li>
+        <li><a href="/ja/threads-analyzer.html" data-i18n="nav.threads">スレッド</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="language-toolbar" data-i18n-aria-label="common.language">
+        <div class="language-selector">
+            <button class="lang-btn" type="button" data-lang="ko">한</button>
+            <a class="lang-btn" href="/burnline.html" hreflang="en" lang="en" data-lang="en">EN</a>
+            <a class="lang-btn active" href="/ja/burnline.html" hreflang="ja" lang="ja" data-lang="ja" aria-current="page">日</a>
+        </div>
+    </div>
+
+  <main id="main" class="ls-wrap">
+    <h1>Burnline</h1>
+    <p class="ls-lead">
+      Burnline は、自分のマシン上の AI エージェントと API 使用ログを読み取り、月次予算に対するコストをモデル別、日別に表示します。プロンプトはマシン上に残ります。
+    </p>
+    <p>
+      まだ販売していません。CLI と HTML レポートはプロトタイプとして存在しますが、決済ページやクラウドへのログインはありません。マルチモデルのコーディング エージェントを使っていて、リリース情報を受け取りたい場合は、待機リストに登録してください。現時点では Burnline の代金を送金しないでください。
+    </p>
+
+    <div class="ls-cta" id="waitlist">
+      <a class="ls-btn ls-btn--primary" href="mailto:tolaria@naver.com?subject=Burnline%20waitlist&amp;body=I%20want%20Burnline%20updates.%0A%0AHow%20I%20use%20AI%20today%3A%0ATools%20%28Claude%20Code%20%2F%20Cursor%20%2F%20API%29%3A%0AApprox%20monthly%20AI%20spend%3A%0A">メールで待機リストに参加する</a>
+      <a class="ls-btn" href="/ja/burnline-dashboard.html">ダッシュボードを試してみる</a>
+    </div>
+    <p class="ls-fine">
+      ボタンを押すと、tolaria@naver.com 宛てに件名 <code>Burnline waitlist</code>のメールが開きます。現在どのように AI を使っているかを 1 段落書き添えてください。チェックアウト（Stripe またはフォーム）は、実際の需要が確認できた時点で追加します。
+    </p>
+
+    <div class="ls-demo" data-i18n-aria-label="aria.sampleReport" aria-label="サンプルレポートの概要">
+      <div class="ls-demo__head">
+        <span><strong>サンプルレポート</strong>、フィクスチャ データから構築</span>
+        <a href="/burnline-demo.html">完全なサンプルを見る</a>
+      </div>
+      <div class="ls-demo__stats">
+        <div>
+          <div class="ls-demo__label">推定支出額</div>
+          <div class="ls-demo__value">$47.88</div>
+        </div>
+        <div>
+          <div class="ls-demo__label">イベント</div>
+          <div class="ls-demo__value">3</div>
+        </div>
+        <div>
+          <div class="ls-demo__label">日数</div>
+          <div class="ls-demo__value">2</div>
+        </div>
+        <div>
+          <div class="ls-demo__label">予算 (上限 $40)</div>
+          <div class="ls-demo__value ls-demo__value--hot">超過</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="how">仕組み</h2>
+    <h3>ログをローカルにインポートする</h3>
+    <p>Burnline で Claude Code または JSONL の使用ログを指定します。コストの数値を得るためにプロンプトをアップロードする必要はありません。</p>
+    <h3>API 呼び出しごとに料金を算出</h3>
+    <p>レートが文書化されたオフライン モデル カタログは、トークンをドルに変換します。合計は実際の請求額と照合するためのものです。</p>
+    <h3>月間上限を設定する</h3>
+    <p>予算を米ドルで設定します。Burnline は 80% で警告し、100% でフラグを立てます。記録用にデータを CSV としてエクスポートできます。</p>
+
+    <h2>予定価格</h2>
+    <p>今後導入予定の有料プランです。いずれもまだ提供しておらず、購入ボタンもありません。</p>
+    <div class="ls-table-scroll">
+      <table class="ls-table">
+        <thead><tr><th>プラン</th><th>価格</th><th>含まれるもの</th><th>ステータス</th></tr></thead>
+        <tbody>
+          <tr><td>無料</td><td>$0</td><td>直近7日間、ソース1つ、基本チャート</td><td>予定</td></tr>
+          <tr><td>プロ</td><td>$19 / 月</td><td>無制限の履歴、予算、CSV、カタログの更新</td><td>予定</td></tr>
+          <tr><td>チーム</td><td>$49 / 月</td><td>小規模チームの共有集計。 v0.1にはありません。</td><td>今後</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Burnline が対象としないこと</h2>
+    <p>
+      Burnline は完全なプロンプト可観測性クラウドではなく、v1 にはエンタープライズ SSO もありません。Helicone 規模のパイプラインが必要な場合は、そちらを使ってください。Burnline は、少ない設定で正確なコスト数値を知りたい開発者向けです。
+    </p>
+    <p>本番運用中のモバイルアプリのサポートが今すぐ必要な方は <a href="/ja/retainer.html">モバイルリテーナーをご覧ください</a>。</p>
+
+    <footer class="ls-foot">
+      <nav data-i18n-aria-label="common.footerNav" aria-label="フッターナビゲーション">
+        <a href="/ja/" data-i18n="nav.home">ホーム</a>
+        <a href="/ja/sales/" data-i18n="nav.sales">サービス</a>
+        <a href="/ja/offers/" data-i18n="nav.offers">商品</a>
+        <a href="/ja/cordova.html" data-i18n="nav.diagnosis">診断</a>
+        <a href="/ja/retainer.html" data-i18n="nav.retainer">保守</a>
+        <a href="/ja/threads-analyzer.html" data-i18n="nav.threads">スレッド</a>
+        <a href="/pp.html" data-i18n="footer.privacy">プライバシー</a>
+        <a href="mailto:tolaria@naver.com">tolaria@naver.com</a>
+      </nav>
+      <p data-i18n="common.disclaimer">いかなる雇用主とも提携していません。</p>
+    </footer>
+  </main>
+    <script src="/i18n.js"></script>
+
+
+</body></html>

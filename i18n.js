@@ -7,6 +7,7 @@ const siteTranslations = {
             diagnosis: "진단",
             retainer: "유지보수",
             threads: "스레드",
+            tools: "도구",
             about: "소개",
             projects: "프로젝트",
             contact: "연락처",
@@ -22,7 +23,7 @@ const siteTranslations = {
             quickContact: "빠른 문의",
             quickNavigation: "빠른 이동",
             scrollTable: "가로로 밀어 보세요",
-            disclaimer: "독립 계약 서비스이며 어떠한 고용주와도 제휴하지 않습니다."
+            disclaimer: "어떠한 고용주와도 제휴하지 않습니다."
         },
         aria: {
             sampleReport: "샘플 리포트 요약",
@@ -44,7 +45,13 @@ const siteTranslations = {
             sub: "2026년 4월 28일부터 App Store Connect는 iOS 26 SDK로 빌드한 앱만 받습니다. 같은 앱에 Play 타깃 API 기한과 Firebase Dynamic Links 종료도 겹칩니다. 무엇이 막혔는지 영업일 2일 안에 보고서로 알려 드리며, 10곳까지는 무료입니다.",
             ctaPrimary: "무료 진단 신청",
             ctaSecondary: "제품 보기",
-            fine: "독립 계약으로 일합니다. 새 앱 개발과 전면 재작성은 맡지 않습니다."
+            fine: "새 앱 개발과 전면 재작성은 맡지 않습니다."
+        },
+        hub: {
+            eyebrow: "Lumos · 전문 스튜디오",
+            doors: "스튜디오 안내",
+            rescue: "앱 구조·유지보수",
+            learn: "전자책·연수"
         },
         about: {
             title: "About Me",
@@ -56,7 +63,7 @@ const siteTranslations = {
             services: "서비스",
             tools: "무료 도구",
             archive: "아카이브",
-            archiveNote: "지금은 팔거나 운영하지 않는 예전 작업입니다. 소스 코드만 공개합니다.",
+            archiveNote: "지금은 팔거나 운영하지 않는 예전 작업입니다.",
             viewGithub: "GitHub에서 보기 →"
         },
         contact: {
@@ -74,6 +81,7 @@ const siteTranslations = {
             diagnosis: "Diagnosis",
             retainer: "Retainer",
             threads: "Threads",
+            tools: "Tools",
             about: "About",
             projects: "Projects",
             contact: "Contact",
@@ -89,7 +97,7 @@ const siteTranslations = {
             quickContact: "Quick contact",
             quickNavigation: "Quick navigation",
             scrollTable: "Scroll sideways",
-            disclaimer: "Independent contractor offer. Not affiliated with any employer."
+            disclaimer: "Not affiliated with any employer."
         },
         aria: {
             sampleReport: "Sample report summary",
@@ -107,15 +115,21 @@ const siteTranslations = {
             home: "Return home"
         },
         hero: {
-            tagline: "I get stuck Cordova and Ionic apps back into the App Store and Google Play.",
+            tagline: "We bring stalled Cordova and Ionic apps back to the App Store and Google Play.",
             sub: "From April 28, 2026, App Store Connect only accepts apps built with the iOS 26 SDK. The Play target API deadline and the Firebase Dynamic Links shutdown hit the same apps. You get a report on what is blocking your app within 2 business days, free for the first 10 apps.",
             ctaPrimary: "Request a free diagnosis",
             ctaSecondary: "See the products",
-            fine: "I work as an independent contractor and don't take on new app builds or full rewrites."
+            fine: "We don't take on new app builds or full rewrites."
+        },
+        hub: {
+            eyebrow: "Lumos · Professional studio",
+            doors: "Studio guide",
+            rescue: "App rescue & maintenance",
+            learn: "E-books & training"
         },
         about: {
             title: "About Me",
-            description: "As a developer, I create services that help users.",
+            description: "We build services that help users.",
             skills: "Tech Stack"
         },
         projects: {
@@ -123,7 +137,7 @@ const siteTranslations = {
             services: "Services",
             tools: "Free tools",
             archive: "Archive",
-            archiveNote: "Older work I no longer sell or run. Only the source code is public.",
+            archiveNote: "Older work we no longer sell or run.",
             viewGithub: "View on GitHub →"
         },
         contact: {
@@ -141,6 +155,7 @@ const siteTranslations = {
             diagnosis: "診断",
             retainer: "保守",
             threads: "スレッド",
+            tools: "ツール",
             about: "紹介",
             projects: "プロジェクト",
             contact: "連絡先",
@@ -156,7 +171,7 @@ const siteTranslations = {
             quickContact: "クイックお問い合わせ",
             quickNavigation: "クイックナビゲーション",
             scrollTable: "横にスクロールできます",
-            disclaimer: "独立請負サービスであり、いかなる雇用主とも提携していません。"
+            disclaimer: "いかなる雇用主とも提携していません。"
         },
         aria: {
             sampleReport: "サンプルレポートの概要",
@@ -178,7 +193,13 @@ const siteTranslations = {
             sub: "2026年4月28日から App Store Connect は iOS 26 SDK でビルドしたアプリしか受け付けません。同じアプリに Play のターゲット API 期限と Firebase Dynamic Links の終了も重なります。何が止めているかを2営業日以内にレポートでお伝えし、10件までは無料です。",
             ctaPrimary: "無料診断を申し込む",
             ctaSecondary: "製品を見る",
-            fine: "独立契約で請け負います。新規アプリ開発と全面的な書き直しはお受けしていません。"
+            fine: "新規アプリ開発と全面的な書き直しはお受けしていません。"
+        },
+        hub: {
+            eyebrow: "Lumos · 専門スタジオ",
+            doors: "スタジオ案内",
+            rescue: "アプリ救済・保守",
+            learn: "電子書籍・研修"
         },
         about: {
             title: "About Me",
@@ -190,7 +211,7 @@ const siteTranslations = {
             services: "サービス",
             tools: "無料ツール",
             archive: "アーカイブ",
-            archiveNote: "現在は販売・運用していない過去の作品です。ソースコードのみ公開しています。",
+            archiveNote: "現在は販売・運用していない過去の作品です。",
             viewGithub: "GitHubで見る →"
         },
         contact: {
@@ -202,12 +223,18 @@ const siteTranslations = {
     }
 };
 
+// /en/·/ja/ 정적 번역본은 주소가 언어를 정한다 (scripts/build-i18n-pages.cjs 가 만든다)
+const SITE_PATH_LANG = (location.pathname.match(/^\/(en|ja)\//) || [])[1] || null;
+
 function readSiteLang() {
+    if (SITE_PATH_LANG) return SITE_PATH_LANG;
     const queryLang = new URLSearchParams(location.search).get('lang');
     if (queryLang && siteTranslations[queryLang]) return queryLang;
     const stored = localStorage.getItem('language');
     if (stored && siteTranslations[stored]) return stored;
-    return 'ko';
+    // 고른 언어가 없으면 페이지 원문 언어 그대로(영어 원문 페이지가 반쯤 한국어로 바뀌지 않게)
+    const ownLang = document.documentElement.lang;
+    return siteTranslations[ownLang] ? ownLang : 'ko';
 }
 
 let siteCurrentLang = readSiteLang();
@@ -217,7 +244,7 @@ const siteOriginalAttributes = new WeakMap();
 const siteOriginalTitle = document.title;
 
 function getSitePageKey() {
-    const path = window.location.pathname;
+    const path = SITE_PATH_LANG ? window.location.pathname.slice(3) : window.location.pathname;
     if (path === '/') return '/index.html';
     if (path.endsWith('/')) return `${path}index.html`;
     return path;
@@ -234,7 +261,7 @@ function translateSitePage(lang) {
         if (!siteOriginalText.has(node)) siteOriginalText.set(node, node.textContent);
         const original = siteOriginalText.get(node);
         const source = original?.trim().replace(/\s+/g, ' ');
-        if (source && parent && !parent.closest('script, style, code, pre, [data-i18n], [data-no-i18n], .ls-nav, .ls-foot, .language-toolbar')) {
+        if (source && parent && !parent.closest('script, style, code, pre, [data-i18n], [data-no-i18n], .ls-nav, .language-toolbar')) {
             const translated = translations[source];
             // 원문의 앞뒤 공백은 인접 인라인 요소와의 간격이다 — 치환 시 되살린다
             if (translated) node.textContent = original.match(/^\s*/)[0] + translated + original.match(/\s*$/)[0];
@@ -242,10 +269,10 @@ function translateSitePage(lang) {
         node = walker.nextNode();
     }
 
-    for (const element of document.querySelectorAll('[placeholder], [title], [aria-label]')) {
+    for (const element of document.querySelectorAll('[placeholder], [title], [aria-label], img[alt]')) {
         if (!siteOriginalAttributes.has(element)) siteOriginalAttributes.set(element, {});
         const originals = siteOriginalAttributes.get(element);
-        for (const attribute of ['placeholder', 'title', 'aria-label']) {
+        for (const attribute of ['placeholder', 'title', 'aria-label', 'alt']) {
             if (!(attribute in originals)) originals[attribute] = element.getAttribute(attribute);
             const source = originals[attribute];
             if (source && translations[source]) element.setAttribute(attribute, translations[source]);
@@ -262,7 +289,7 @@ const siteObserver = new MutationObserver(() => translateSitePage(siteCurrentLan
 
 function setSiteLanguage(lang) {
     siteCurrentLang = siteTranslations[lang] ? lang : 'ko';
-    localStorage.setItem('language', siteCurrentLang);
+    // 저장은 사용자가 언어 버튼을 눌렀을 때만 한다(영어 원문 페이지를 한 번 본 것만으로 다른 페이지 언어가 바뀌지 않게)
     document.documentElement.style.setProperty('--ls-scroll-hint', `"${siteTranslations[siteCurrentLang].common.scrollTable}"`);
     
     document.querySelectorAll('[data-i18n]').forEach(element => {
@@ -287,9 +314,11 @@ function setSiteLanguage(lang) {
     });
     
     document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.classList.remove('active');
-        if (btn.getAttribute('data-lang') === siteCurrentLang) {
-            btn.classList.add('active');
+        const active = btn.getAttribute('data-lang') === siteCurrentLang;
+        btn.classList.toggle('active', active);
+        if (btn.tagName === 'A') {
+            if (active) btn.setAttribute('aria-current', 'page');
+            else btn.removeAttribute('aria-current');
         }
     });
     
@@ -299,6 +328,7 @@ function setSiteLanguage(lang) {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+    // 정적 툴바(scripts/build-i18n-pages.cjs 가 넣는 <a href> 링크)가 있으면 그대로 쓴다. 없는 페이지에만 버튼 툴바를 끼워 넣는다.
     if (!document.querySelector('.language-toolbar')) {
         const toolbar = document.createElement('div');
         const selector = document.createElement('div');
@@ -328,8 +358,20 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     
     document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', event => {
             const lang = btn.getAttribute('data-lang');
+            // 링크를 새 탭으로 여는 클릭은 브라우저에 맡긴다
+            if (btn.tagName === 'A' && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
+            event.preventDefault();
+            // 번역본 주소(툴바 링크 또는 hreflang)가 있으면 그리로 이동하고, 없으면 이 페이지에서 바꾼다
+            const alternate = btn.getAttribute('href') || document.querySelector(`link[rel="alternate"][hreflang="${lang}"]`)?.href;
+            const target = alternate && new URL(alternate, location.href);
+            const samePage = p => p.replace(/index\.html$/, '');
+            localStorage.setItem('language', lang);
+            if (target && samePage(target.pathname) !== samePage(location.pathname)) {
+                location.href = target.pathname + location.hash;
+                return;
+            }
             setSiteLanguage(lang);
         });
     });
