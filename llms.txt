@@ -6,6 +6,7 @@ Lumos is the site of developer Hwemo Chung. It covers three things: fixing and m
 
 - [Legacy hybrid app diagnosis](https://hwemo-chung.github.io/cordova.html): for apps blocked by the iOS 26 SDK requirement, the Play target API deadline or the Firebase Dynamic Links shutdown. Free for the first 10 apps.
 - [Mobile production retainer](https://hwemo-chung.github.io/retainer.html): for Ionic, Capacitor and Android WebView apps. Pilot $400 for one week, Stabilizer $1,200 a month.
+- [Claude Code onboarding training](https://hwemo-chung.github.io/claude-code-kenshu.html): a 3-hour corporate workshop in Japanese on where Claude Code stops (install, CLAUDE.md, permissions, usage limits, unattended runs), with reproduction demos and exercises. Online for up to 10 people, from ¥150,000; on-site in Tokyo for up to 20, ¥250,000.
 - [Services and prices](https://hwemo-chung.github.io/sales/)
 - [Fixed-scope offers](https://hwemo-chung.github.io/offers/): 42 items
 
