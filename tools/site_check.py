@@ -14,7 +14,7 @@ SKIP_DIRS = {'.git', '.omo', '.playwright-cli', '.playwright-mcp', '.claude', 'n
 NOINDEX = {'404.html', 'hotlauncher.html', 'hot-launcher/index.html', 'HotLauncher/index.html', 'google91df428475f19f42.html',
            }
 # Pages the owner keeps ad-free on purpose (2026-11-26).
-NO_ADS = {'claude-code-kenshu.html'}
+NO_ADS = {'claude-code-kenshu.html', 'portfolio/index.html', 'portfolio/en/index.html'}
 # Legal pages: no ads, and they carry one <h1> per language section.
 LEGAL = re.compile(r'^(pp|tokushoho|[a-z]+-privacy)\.html$')
 

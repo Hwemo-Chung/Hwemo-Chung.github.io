@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://hwemo-chung.github.io/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://hwemo-chung.github.io/ads.html</loc>
@@ -18,11 +18,11 @@
   </url>
   <url>
     <loc>https://hwemo-chung.github.io/claude-code-kenshu.html</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://hwemo-chung.github.io/color-picker.html</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://hwemo-chung.github.io/cordova.html</loc>
@@ -30,7 +30,7 @@
   </url>
   <url>
     <loc>https://hwemo-chung.github.io/en/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://hwemo-chung.github.io/en/cordova.html</loc>
@@ -226,7 +226,7 @@
   </url>
   <url>
     <loc>https://hwemo-chung.github.io/en/sales/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://hwemo-chung.github.io/en/threads-analyzer.html</loc>
@@ -242,7 +242,7 @@
   </url>
   <url>
     <loc>https://hwemo-chung.github.io/ja/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://hwemo-chung.github.io/ja/burnline-dashboard.html</loc>
@@ -450,7 +450,7 @@
   </url>
   <url>
     <loc>https://hwemo-chung.github.io/ja/sales/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://hwemo-chung.github.io/ja/threads-analyzer.html</loc>
@@ -649,6 +649,14 @@
     <lastmod>2026-10-16</lastmod>
   </url>
   <url>
+    <loc>https://hwemo-chung.github.io/portfolio/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hwemo-chung.github.io/portfolio/en/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
     <loc>https://hwemo-chung.github.io/pp.html</loc>
     <lastmod>2026-11-25</lastmod>
   </url>
@@ -662,7 +670,7 @@
   </url>
   <url>
     <loc>https://hwemo-chung.github.io/sales/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://hwemo-chung.github.io/sealcard-privacy.html</loc>
