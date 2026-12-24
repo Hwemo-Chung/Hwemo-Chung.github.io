@@ -1,9 +1,10 @@
 import { $, fileInput, status, progress, download, baseName, loadImage, toBlob } from '../common/tool.js';
 
 const TF_URL = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js';
-const MODEL = 'Xenova/segformer-b2-finetuned-ade-512-512'; // SegFormer-B2, ADE20K, 8-bit ONNX (29 MB)
+const MODEL = 'Thandarin/upernet-convnext-base-ade20k-640'; // UperNet + ConvNeXt-B (Apache-2.0, OpenMMLab weights), ADE20K 150 classes, 8-bit ONNX (122 MB)
+const MODEL_REV = 'fa5ac85dab161e6924dd786c3e32cc687dadea44';
 const MAX_SIDE = 2400;
-const NET_SIDE = 1024;
+const NET_SIDE = 640; // the model only accepts 640 x 640
 const SKIES = {
   dusk: [[0, [24, 34, 74]], [0.55, [112, 86, 140]], [0.85, [232, 132, 98]], [1, [250, 186, 120]]],
   blue: [[0, [10, 22, 58]], [0.6, [36, 66, 122]], [1, [96, 128, 178]]],
@@ -23,8 +24,9 @@ function loadModel() {
   modelP ??= (async () => {
     const T = await import(TF_URL);
     const files = {};
+    // transformers.js has no UperNet class; this one just passes pixel_values through and returns logits
     const model = await T.SegformerForSemanticSegmentation.from_pretrained(MODEL, {
-      dtype: 'q8', device: 'wasm',
+      revision: MODEL_REV, dtype: 'q8', device: 'wasm',
       progress_callback: (p) => {
         if (p.status !== 'progress' || !p.total) return;
         files[p.file] = [p.loaded, p.total];
@@ -97,8 +99,7 @@ async function segment(job) {
   if (job !== S.job) return false;
   status(statusEl, '하늘과 창을 찾는 중입니다.');
   progress(prog, null);
-  const k = NET_SIDE / Math.max(S.w, S.h);
-  const W = Math.max(64, Math.round((S.w * k) / 32) * 32), H = Math.max(64, Math.round((S.h * k) / 32) * 32);
+  const W = NET_SIDE, H = NET_SIDE; // stretched to a square; the masks are stretched back to the photo
   const c = Object.assign(document.createElement('canvas'), { width: W, height: H });
   c.getContext('2d').drawImage(orig, 0, 0, W, H);
   const px = c.getContext('2d').getImageData(0, 0, W, H).data, n = W * H;

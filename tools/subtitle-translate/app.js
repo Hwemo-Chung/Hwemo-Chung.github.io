@@ -2,14 +2,17 @@ import { $, fileInput, status, progress, download, baseName } from '../common/to
 import { parseSubs, toSrt, toVtt, fmtTime } from './subs.js';
 
 const TF = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.1/dist/transformers.min.js';
-const NLLB = 'Xenova/nllb-200-distilled-600M';
+// tencent/Hy-MT3-1.8B (Apache-2.0) converted to ONNX. Needs WebGPU with shader-f16; it does not load on WASM.
+const MODEL = 'konstbet/Hy-MT3-1.8B-ONNX';
+const MODEL_REV = 'bbd5b9b1774028a4da4a780fffc3826b069f8227';
+const NO_GPU = '이 브라우저에서는 번역 모델을 쓸 수 없습니다. 데스크톱용 Chrome 138 이상에서 다시 여세요.';
 const LANGS = [
-  ['ko', '한국어', 'kor_Hang'], ['en', 'English', 'eng_Latn'], ['ja', '日本語', 'jpn_Jpan'],
-  ['zh', '中文 (简体)', 'zho_Hans'], ['zh-Hant', '中文 (繁體)', 'zho_Hant'], ['es', 'Español', 'spa_Latn'],
-  ['fr', 'Français', 'fra_Latn'], ['de', 'Deutsch', 'deu_Latn'], ['pt', 'Português', 'por_Latn'],
-  ['vi', 'Tiếng Việt', 'vie_Latn'], ['th', 'ไทย', 'tha_Thai'], ['id', 'Bahasa Indonesia', 'ind_Latn'], ['ru', 'Русский', 'rus_Cyrl'],
+  ['ko', '한국어', 'Korean'], ['en', 'English', 'English'], ['ja', '日本語', 'Japanese'],
+  ['zh', '中文 (简体)', 'Simplified Chinese'], ['zh-Hant', '中文 (繁體)', 'Traditional Chinese'], ['es', 'Español', 'Spanish'],
+  ['fr', 'Français', 'French'], ['de', 'Deutsch', 'German'], ['pt', 'Português', 'Portuguese'],
+  ['vi', 'Tiếng Việt', 'Vietnamese'], ['th', 'ไทย', 'Thai'], ['id', 'Bahasa Indonesia', 'Indonesian'], ['ru', 'Русский', 'Russian'],
 ];
-const nllbCode = Object.fromEntries(LANGS.map((l) => [l[0], l[2]]));
+const langName = Object.fromEntries(LANGS.map((l) => [l[0], l[2]]));
 
 const S = { file: null, cues: [], busy: false };
 const statusEl = $('#status');
@@ -20,7 +23,7 @@ $('#from').value = 'en';
 $('#to').value = 'ko';
 $('#engine').textContent = 'Translator' in self
   ? 'Chrome에 들어 있는 번역기를 씁니다.'
-  : '처음 한 번 번역 모델(약 900 MB)을 받습니다. Chrome 138 이상에서는 내장 번역기로 더 빨리 번역합니다.';
+  : '처음 한 번 번역 모델(약 1.1 GB)을 받습니다. 그래픽 가속(WebGPU)이 되는 브라우저가 필요합니다. Chrome 138 이상에서는 내장 번역기로 더 빨리 번역합니다.';
 
 fileInput($('#drop'), $('#file'), async (files, err) => {
   if (err) return status(statusEl, err.message, true);
@@ -64,14 +67,16 @@ async function chromeEngine(from, to) {
   }
 }
 
-let nllb = null;
-async function nllbEngine(from, to) {
-  if (!nllb) {
+let model = null;
+async function modelEngine(to) {
+  if (!model) {
+    const gpu = await navigator.gpu?.requestAdapter().catch(() => null);
+    if (!gpu?.features.has('shader-f16')) throw new Error(NO_GPU);
     status(statusEl, '번역 모델을 받는 중입니다.');
     progress($('#bar'), 0);
     const tf = await import(TF);
-    nllb = await tf.pipeline('translation', NLLB, {
-      dtype: 'q8',
+    model = await tf.pipeline('text-generation', MODEL, {
+      revision: MODEL_REV, dtype: 'q4f16', device: 'webgpu',
       progress_callback: (p) => {
         if (p.status === 'progress_total' && p.total > 1e6) {
           status(statusEl, `번역 모델을 받는 중입니다. ${(p.loaded / 1e6).toFixed(0)} / ${(p.total / 1e6).toFixed(0)} MB`);
@@ -80,7 +85,14 @@ async function nllbEngine(from, to) {
       },
     });
   }
-  return { name: 'NLLB-200 번역 모델', run: async (s) => (await nllb(s, { src_lang: nllbCode[from], tgt_lang: nllbCode[to] }))[0].translation_text };
+  return {
+    name: 'Hy-MT3 번역 모델',
+    run: async (s) => {
+      const content = `Translate the following text into ${langName[to]}. Note that you should only output the translated result without any additional explanation:\n\n${s}`;
+      const out = await model([{ role: 'user', content }], { max_new_tokens: 512, do_sample: false });
+      return out[0].generated_text.at(-1).content;
+    },
+  };
 }
 
 $('#run').onclick = async () => {
@@ -90,7 +102,7 @@ $('#run').onclick = async () => {
   S.busy = true;
   $('#run').disabled = true;
   try {
-    const engine = (await chromeEngine(from, to)) || (await nllbEngine(from, to));
+    const engine = (await chromeEngine(from, to)) || (await modelEngine(to));
     for (let i = 0; i < S.cues.length; i++) {
       const c = S.cues[i];
       c.out = (await engine.run(c.text.replace(/\s*\n\s*/g, ' '))).trim();
@@ -102,7 +114,7 @@ $('#run').onclick = async () => {
     status(statusEl, `${S.cues.length}줄을 ${engine.name}로 옮겼습니다. 어색한 줄은 표에서 고치세요.`);
   } catch (e) {
     console.error(e);
-    status(statusEl, '번역하지 못했습니다. 네트워크를 확인하고 최신 Chrome이나 Edge에서 다시 하세요.', true);
+    status(statusEl, e.message === NO_GPU ? NO_GPU : '번역하지 못했습니다. 네트워크를 확인하고 최신 Chrome이나 Edge에서 다시 하세요.', true);
   } finally {
     S.busy = false;
     $('#run').disabled = false;
