@@ -64,12 +64,12 @@
       "lang": [
         "ko"
       ],
-      "name": "Play 연장·정책 대응 안내",
+      "name": "타겟 API 36 대응 안내",
       "price": "500000-1500000 KRW",
       "price_band": "entry",
       "page": "/cordova.html#price",
       "includes": [
-        "11/1 연장 체크리스트",
+        "타겟 API 36 체크리스트",
         "콘솔 문구 정리",
         "로드맵 1p"
       ],

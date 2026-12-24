@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="/sales/components.css">
   <link rel="stylesheet" href="/sales/product-extras.css">
   <link rel="stylesheet" href="/sales/site-unified.css">
-  <style>.catalog{min-width:0}.catalog td:last-child{width:34%}.catalog a{font-weight:500;color:var(--ls-text)}.catalog .price{font-family:var(--ls-font-mono);color:var(--ls-text);font-variant-numeric:tabular-nums}</style>
+  <style>.ls-wrap--wide>p,.ls-wrap--wide>ul{max-width:var(--ls-wrap)}.overview{min-width:0}.catalog{min-width:0}.catalog td:nth-child(1){width:50%}.catalog td:nth-child(2){width:30%}.catalog p{margin:6px 0 0}.catalog ul{margin:0;padding-left:16px}.overview a{color:var(--ls-text)}.overview .price{font-family:var(--ls-font-mono);font-variant-numeric:tabular-nums}@media (max-width:720px){.catalog thead{display:none}.catalog tr{display:block;padding:12px 0;border-bottom:1px solid var(--ls-border)}.catalog tr:last-child{border-bottom:0}.catalog td:nth-child(n){display:block;width:auto;border:0;padding:4px 14px}}.catalog a{font-weight:500;color:var(--ls-text)}.catalog .price{font-family:var(--ls-font-mono);color:var(--ls-text);font-variant-numeric:tabular-nums}</style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1198,78 +1198,214 @@
             <a class="lang-btn" href="/ja/offers/" hreflang="ja" lang="ja" data-lang="ja">日</a>
         </div>
     </div>
-  <main id="main" class="ls-wrap">
+  <main id="main" class="ls-wrap ls-wrap--wide">
     <h1>Product List</h1>
     <p class="ls-lead">There are 42 products for hybrid app diagnosis, Angular deep work, task automation, and content operation automation. Each product has a set price range and delivery date, and orders are placed by email.</p>
     <div class="ls-cta"><a class="ls-btn ls-btn--primary" href="mailto:tolaria@naver.com?subject=%EC%83%81%ED%92%88%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98&amp;body=%EA%B4%80%EC%8B%AC%20%EC%83%81%ED%92%88%3A%0A%ED%9A%8C%EC%82%AC%3A%0A%EB%AC%B8%EC%A0%9C%3A%0A%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A%0A%EC%98%88%EC%82%B0%3A%0A">Send quote email</a></div>
+    <div class="ls-table-scroll"><table class="ls-table overview">
+      <thead><tr><th scope="col">Area</th><th scope="col">Products</th><th scope="col">Price range</th><th scope="col">Delivery time</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#deep">Advanced Angular Work</a></td><td>12</td><td><span class="price">₩400,000 ~ ₩3,000,000</span></td><td>3 business days to 3 weeks</td></tr>
+        <tr><td><a href="#core">Hybrid app diagnosis and store response</a></td><td>10</td><td><span class="price">₩50,000 ~ ₩500,000; one product is $400</span></td><td>1 day to 7 business days</td></tr>
+        <tr><td><a href="#automation">TypeScript automation and CI</a></td><td>10</td><td><span class="price">₩150,000 ~ ₩1,500,000</span></td><td>2 business days to 3 weeks</td></tr>
+        <tr><td><a href="#social">Automation of content and social operations</a></td><td>10</td><td><span class="price">₩100,000 ~ ₩1,000,000</span></td><td>2 business days to 2 weeks</td></tr>
+      </tbody>
+    </table></div>
     <h2 id="deep">Advanced Angular Work</h2>
     <p>Covers migration, performance, security, and structural design of large-scale Angular and Ionic apps. Based on the deliverables, you can hand the implementation work on to us.</p>
     <div class="ls-table-scroll"><table class="ls-table catalog">
-      <thead><tr><th scope="col">Product</th><th scope="col">Price and delivery date</th></tr></thead>
+      <thead><tr><th scope="col">Product</th><th scope="col">What you get</th><th scope="col">Price and delivery date</th></tr></thead>
       <tbody>
-        <tr><td><a href="/en/offers/deep-ng-major-migrate.html">Angular Major Migration Execution Plan</a><br>When Angular is upgraded across several major versions, we lay out the path to take, the packages that will break and the order to split the PRs in, in a document and a spike.</td><td><span class="price">₩800,000 ~ ₩2,500,000</span><br>1-2 weeks</td></tr>
-        <tr><td><a href="/en/offers/deep-rxjs-leak-audit.html">RxJS Subscription/Memory Leak Audit</a><br>We find every missing takeUntilDestroyed or async pipe and every nested subscribe, and list them by file and line number.</td><td><span class="price">₩500,000 ~ ₩1,200,000</span><br>5-10 business days</td></tr>
-        <tr><td><a href="/en/offers/deep-bundle-perf.html">In-depth analysis of bundle and runtime performance</a><br>We break down the Angular app's initial load, main thread and chunk layout in numbers, and set the order of what to cut first.</td><td><span class="price">₩600,000 ~ ₩1,500,000</span><br>1 week</td></tr>
-        <tr><td><a href="/en/offers/deep-webview-bridge.html">In-depth debug of WebView·Capacitor bridge failure</a><br> We pin down problems that only occur on real devices, such as cookies, deep links, plugins and returning from the background, as reproducible steps.</td><td><span class="price">₩700,000 ~ ₩2,000,000</span><br>1-2 weeks (access to your devices required)</td></tr>
-        <tr><td><a href="/en/offers/deep-auth-session.html">Authentication/Session Threat Modeling Review</a><br>We review JWT, refresh tokens, cookies, and OAuth redirect flows from a security perspective.</td><td><span class="price">₩800,000 ~ ₩2,000,000</span><br>1-2 weeks</td></tr>
-        <tr><td><a href="/en/offers/deep-offline-sync.html">Offline-first synchronization design</a><br>IndexedDB storage, synchronization queue, and conflict handling rules are designed to suit your business and provided in a document.</td><td><span class="price">₩1,000,000 ~ ₩3,000,000</span><br>2-3 weeks</td></tr>
-        <tr><td><a href="/en/offers/deep-monorepo-nx.html">Nx monorepo separation and integration design</a><br>We redesign the app and library boundaries, CI scope of impact, and deployment units of the Nx monorepo.</td><td><span class="price">₩900,000 ~ ₩2,500,000</span><br>1 to 3 weeks</td></tr>
-        <tr><td><a href="/en/offers/deep-design-tokens.html">Extracting design tokens and common UI</a><br> We gather scattered styles and components and organize them into design tokens and draft shared components.</td><td><span class="price">₩700,000 ~ ₩1,800,000</span><br>1-2 weeks</td></tr>
-        <tr><td><a href="/en/offers/deep-a11y-wcag.html">Accessibility (WCAG) audit and fix list</a><br> We find accessibility issues against keyboard, color contrast, and screen reader criteria, and set the order in which to fix them.</td><td><span class="price">₩600,000 ~ ₩1,500,000</span><br>1-2 weeks</td></tr>
-        <tr><td><a href="/en/offers/deep-openapi-client.html">OpenAPI typed client generation pipeline</a><br>When the API specification changes, Angular services and types are automatically recreated, and any discrepancies are caught in CI.</td><td><span class="price">₩400,000 ~ ₩1,000,000</span><br>3-7 business days</td></tr>
-        <tr><td><a href="/en/offers/deep-feature-flags.html">Introduction of feature flag architecture</a><br> We design a feature flag structure for per-environment, per-user and phased rollouts, and wire up a sample.</td><td><span class="price">₩500,000 ~ ₩1,400,000</span><br>1-2 weeks</td></tr>
-        <tr><td><a href="/en/offers/deep-loadtest-k6.html">API Load Testing Pack (k6)</a><br> We script the core API scenarios in k6 and leave a report with the baseline performance figures.</td><td><span class="price">₩500,000 ~ ₩1,300,000</span><br>5-10 business days</td></tr>
+        <tr><td><a href="/en/offers/deep-ng-major-migrate.html">Angular Major Migration Execution Plan</a><br>When Angular is upgraded across several major versions, we lay out the path to take, the packages that will break and the order to split the PRs in, in a document and a spike.
+          <p>We check the dependency graph, APIs that have reached end of support, areas with no tests, and even store builds, and give you an execution plan for how to get there in how many PRs.</p></td>
+          <td><ul><li>Path table from current version to target version</li><li>Blocked packages and alternatives</li><li>PR unit migration order</li><li>Risk and effort range, spike results (optional)</li></ul></td>
+          <td><span class="price">₩800,000 ~ ₩2,500,000</span><br>1-2 weeks</td></tr>
+        <tr><td><a href="/en/offers/deep-rxjs-leak-audit.html">RxJS Subscription/Memory Leak Audit</a><br>We find every missing takeUntilDestroyed or async pipe and every nested subscribe, and list them by file and line number.
+          <p>If a mobile WebView or SPA that is left on for a long time becomes increasingly slow and uses a lot of battery, subscription leaks are often the cause.</p></td>
+          <td><ul><li>List of risk patterns (file:line)</li><li>Priority (P0~P2)</li><li>Table of recommended patterns</li><li>Modification Cost Range</li></ul></td>
+          <td><span class="price">₩500,000 ~ ₩1,200,000</span><br>5-10 business days</td></tr>
+        <tr><td><a href="/en/offers/deep-bundle-perf.html">In-depth analysis of bundle and runtime performance</a><br>We break down the Angular app's initial load, main thread and chunk layout in numbers, and set the order of what to cut first.
+          <p>Using source-map-explorer or the esbuild metafile, the network waterfall and long tasks as evidence, we rank what to cut by how much it helps.</p></td>
+          <td><ul><li>List of the largest modules in the bundle</li><li>Route Lazy Loading Candidate</li><li>Main Thread Bottleneck Hypothesis</li><li>2-week improvement tasks list</li></ul></td>
+          <td><span class="price">₩600,000 ~ ₩1,500,000</span><br>1 week</td></tr>
+        <tr><td><a href="/en/offers/deep-webview-bridge.html">In-depth debug of WebView·Capacitor bridge failure</a><br> We pin down problems that only occur on real devices, such as cookies, deep links, plugins and returning from the background, as reproducible steps.
+          <p>We document problems that work on the emulator but break on real devices, with reproduction steps and logging points.</p></td>
+          <td><ul><li>Reproduction Scenario Document</li><li>logs and Chrome remote debugging points</li><li>Ranking of candidate causes</li><li>Fix approach and effort range</li></ul></td>
+          <td><span class="price">₩700,000 ~ ₩2,000,000</span><br>1-2 weeks (access to your devices required)</td></tr>
+        <tr><td><a href="/en/offers/deep-auth-session.html">Authentication/Session Threat Modeling Review</a><br>We review JWT, refresh tokens, cookies, and OAuth redirect flows from a security perspective.
+          <p>We follow login, token refresh, logout, and token theft scenarios to find design flaws.</p></td>
+          <td><ul><li>Authentication flow diagram</li><li>Threat Scenario Table</li><li>Recommendation for modification (P0~P2)</li><li>Regression Testing Checklist</li></ul></td>
+          <td><span class="price">₩800,000 ~ ₩2,000,000</span><br>1-2 weeks</td></tr>
+        <tr><td><a href="/en/offers/deep-offline-sync.html">Offline-first synchronization design</a><br>IndexedDB storage, synchronization queue, and conflict handling rules are designed to suit your business and provided in a document.
+          <p>This suits apps that save data offline first and send it to the server once connected, such as field, logistics, or store apps.</p></td>
+          <td><ul><li>Synchronization State Machine</li><li>Conflict policy and a record of the reasons for each decision</li><li>Failure retry and dead letter handling</li><li>Suggested minimum spike range</li></ul></td>
+          <td><span class="price">₩1,000,000 ~ ₩3,000,000</span><br>2-3 weeks</td></tr>
+        <tr><td><a href="/en/offers/deep-monorepo-nx.html">Nx monorepo separation and integration design</a><br>We redesign the app and library boundaries, CI scope of impact, and deployment units of the Nx monorepo.
+          <p>A good fit when multiple Angular apps are tangled in one repository, or when you want to merge libraries that have been copied here and there.</p></td>
+          <td><ul><li>Current structure diagnosis</li><li>target library boundary</li><li>CI affected strategy</li><li>Step-by-step migration roadmap</li></ul></td>
+          <td><span class="price">₩900,000 ~ ₩2,500,000</span><br>1 to 3 weeks</td></tr>
+        <tr><td><a href="/en/offers/deep-design-tokens.html">Extracting design tokens and common UI</a><br> We gather scattered styles and components and organize them into design tokens and draft shared components.
+          <p>This is not building a whole new design system but a first-pass extraction.</p></td>
+          <td><ul><li>Token draft (JSON, CSS)</li><li>Core Component List</li><li>List of copied styles</li><li>Adoption PR guide</li></ul></td>
+          <td><span class="price">₩700,000 ~ ₩1,800,000</span><br>1-2 weeks</td></tr>
+        <tr><td><a href="/en/offers/deep-a11y-wcag.html">Accessibility (WCAG) audit and fix list</a><br> We find accessibility issues against keyboard, color contrast, and screen reader criteria, and set the order in which to fix them.
+          <p>We directly follow key user flows and record them with reproducible steps so anyone can review them.</p></td>
+          <td><ul><li>Problem table by flow</li><li>Severity and reproduction steps</li><li>Fix guide links</li><li>Re-audit scope proposal</li></ul></td>
+          <td><span class="price">₩600,000 ~ ₩1,500,000</span><br>1-2 weeks</td></tr>
+        <tr><td><a href="/en/offers/deep-openapi-client.html">OpenAPI typed client generation pipeline</a><br>When the API specification changes, Angular services and types are automatically recreated, and any discrepancies are caught in CI.
+          <p>We attach a generation pipeline with openapi-generator or orval, and if the generated output breaks, CI blocks the merge.</p></td>
+          <td><ul><li>creation script</li><li>CI stage</li><li>User Guide (import path)</li><li>How to detect incompatible changes</li></ul></td>
+          <td><span class="price">₩400,000 ~ ₩1,000,000</span><br>3-7 business days</td></tr>
+        <tr><td><a href="/en/offers/deep-feature-flags.html">Introduction of feature flag architecture</a><br> We design a feature flag structure for per-environment, per-user and phased rollouts, and wire up a sample.
+          <p>Instead of environment variable if statements, remote settings, local defaults, and kill switches are divided into layers and designed to fit the Angular DI pattern.</p></td>
+          <td><ul><li>Flag classification (release, experimental, permissions)</li><li>Angular provider sample</li><li>Kill Switch Operation Procedure</li><li>Audit log recommendations</li></ul></td>
+          <td><span class="price">₩500,000 ~ ₩1,400,000</span><br>1-2 weeks</td></tr>
+        <tr><td><a href="/en/offers/deep-loadtest-k6.html">API Load Testing Pack (k6)</a><br> We script the core API scenarios in k6 and leave a report with the baseline performance figures.
+          <p>It can be used as data for load verification or performance SLA negotiation before release.</p></td>
+          <td><ul><li>Scenario Script</li><li>Execution method for each environment</li><li>p95 Response Time and Error Rate Report</li><li>Bottleneck Hypothesis</li></ul></td>
+          <td><span class="price">₩500,000 ~ ₩1,300,000</span><br>5-10 business days</td></tr>
       </tbody>
     </table></div>
     <h2 id="core">Hybrid app diagnosis and store response</h2>
     <p>We diagnose store policy deadlines, upload blocks, and migration scope for Cordova, Ionic, and Capacitor apps within a few days. The Threads account analytics report is also available here.</p>
+    <p>The App Store iOS 26 SDK requirement and the Play target API 36 requirement are explained, with links to the official documents, on the <a href="/en/cordova.html">legacy app diagnosis page</a>.</p>
     <div class="ls-table-scroll"><table class="ls-table catalog">
-      <thead><tr><th scope="col">Product</th><th scope="col">Price and delivery date</th></tr></thead>
+      <thead><tr><th scope="col">Product</th><th scope="col">What you get</th><th scope="col">Price and delivery date</th></tr></thead>
       <tbody>
-        <tr><td><a href="/en/offers/targetscan.html">APK Target SDK Audit Report</a><br> We take one public APK and report its targetSdk, permissions, and Play deadline risks within 2 business days.</td><td><span class="price">₩99,000 ~ ₩199,000</span><br>2 business days</td></tr>
-        <tr><td><a href="/en/offers/linkmortem.html">Deep link·page.link survival audit</a><br> We open every link placed in print, text messages, and on the web, and record in a table whether each one still works.</td><td><span class="price">₩99,000 ~ ₩250,000</span><br>2-4 business days</td></tr>
-        <tr><td><a href="/en/offers/caphealth.html">Capacitor/Ionic Health Score Diagnostics</a><br>Reads Ionic, Capacitor, and Cordova repositories and scores plugin, build, and store submission risks.</td><td><span class="price">₩200,000 ~ ₩400,000</span><br>3-5 business days</td></tr>
-        <tr><td><a href="/en/offers/policypulse.html">Store Policy Deadline Briefing (App Portfolio)</a><br> We summarize the Apple and Google Play policy deadlines for operating apps in one table and suggest a response order.</td><td><span class="price">₩150,000 ~ ₩350,000 (based on 3 apps, further consultation)</span><br>3-5 business days</td></tr>
-        <tr><td><a href="/en/offers/releasegate.html">Release Week Gate Review</a><br> Before launch, we will review the actual device scenario and store checklist to determine if it can be submitted this week.</td><td><span class="price">₩300,000 ~ ₩500,000 or Pilot $400</span><br>Within 1 week (schedule agreed upon)</td></tr>
-        <tr><td><a href="/en/offers/hybridquote.html">Capacitor Migration Scoping Workshop (Cordova Apps)</a><br>The scope of man-hours, risks, and step-by-step contracts required to migrate Cordova apps to Capacitor will be determined in a 90-minute workshop.</td><td><span class="price">₩300,000 (fixed)</span><br> 90 minutes workshop + 2 business days for documentation</td></tr>
-        <tr><td><a href="/en/offers/plugmap.html">Cordova plugin replacement map</a><br> Capacitor replacement candidates and risk levels are summarized in a table for each Cordova plugin currently being used.</td><td><span class="price">₩200,000 ~ ₩500,000</span><br>3-7 business days (proportional to number of plugins)</td></tr>
-        <tr><td><a href="/en/offers/nightwatch.html">Release Week Production Pilot</a><br>We reproduce a type of production failure in the Ionic, Capacitor, and WebView apps on a real device and provide documentation with correction directions.</td><td><span class="price">$400 (approximately 6h / 1 week)</span><br> Within 7 days after payment</td></tr>
-        <tr><td><a href="/en/offers/threadsmith.html">Threads 12-sheet analysis report</a><br>Meta insight data from your Threads account will be analyzed using 12-sheet Excel.</td><td><span class="price">₩50,000 ~ ₩100,000</span><br>1-3 days (after cooperation is completed)</td></tr>
-        <tr><td><a href="/en/offers/iosgate.html">iOS 26 SDK upload blocking diagnosis</a><br>We lay out where hybrid apps that cannot upload builds to the App Store because of the Xcode 26 requirements are blocked, and the cost range to resolve it.</td><td><span class="price">₩150,000 ~ ₩300,000</span><br>2-4 business days</td></tr>
+        <tr><td><a href="/en/offers/targetscan.html">APK Target SDK Audit Report</a><br> We take one public APK and report its targetSdk, permissions, and Play deadline risks within 2 business days.
+          <p>We check, against Play's official conditions, whether your app is caught by Google Play's target API requirements and whether its visibility to new users on the latest Android is restricted.</p></td>
+          <td><ul><li>targetSdk, minSdk and compilation-related public metadata</li><li>Impact summary based on Play official text</li><li>Notes on items that may be caught during review, such as permissions and foreground services (FGS)</li><li>Next action options (emergency upgrade, Capacitor migration) and cost range</li></ul></td>
+          <td><span class="price">₩99,000 ~ ₩199,000</span><br>2 business days</td></tr>
+        <tr><td><a href="/en/offers/linkmortem.html">Deep link·page.link survival audit</a><br> We open every link placed in print, text messages, and on the web, and record in a table whether each one still works.
+          <p>Now that Firebase Dynamic Links has shut down, we check in one pass whether your page.link addresses still open.</p></td>
+          <td><ul><li>HTTP status table by URL</li><li>Distinguish between page.link address and custom domain</li><li>Verdict on whether recovery is needed (with the traffic assumptions behind it)</li><li>Estimate when redirect implementation is needed</li></ul></td>
+          <td><span class="price">₩99,000 ~ ₩250,000</span><br>2-4 business days</td></tr>
+        <tr><td><a href="/en/offers/caphealth.html">Capacitor/Ionic Health Score Diagnostics</a><br>Reads Ionic, Capacitor, and Cordova repositories and scores plugin, build, and store submission risks.
+          <p>Check for deprecated plugins, iOS 26 SDK requirements, Play target API, and issues that only occur on actual devices.</p></td>
+          <td><ul><li>0-100 health score and evidence</li><li>Plugin replacement priority</li><li>List of items blocking iOS and Android submissions</li><li>One-page draft of a 90-day roadmap</li></ul></td>
+          <td><span class="price">₩200,000 ~ ₩400,000</span><br>3-5 business days</td></tr>
+        <tr><td><a href="/en/offers/policypulse.html">Store Policy Deadline Briefing (App Portfolio)</a><br> We summarize the Apple and Google Play policy deadlines for operating apps in one table and suggest a response order.
+          <p>Deadlines, extensions and impact are based only on official Apple and Google documents; we leave out deadlines whose only source is blog rumors.</p></td>
+          <td><ul><li>App-specific deadline and risk table</li><li>Note on whether extension is possible</li><li>Recommended response sequence</li><li>1-page summary to share with management and security team</li></ul></td>
+          <td><span class="price">₩150,000 ~ ₩350,000 (based on 3 apps, further consultation)</span><br>3-5 business days</td></tr>
+        <tr><td><a href="/en/offers/releasegate.html">Release Week Gate Review</a><br> Before launch, we will review the actual device scenario and store checklist to determine if it can be submitted this week.
+          <p>It is judged on real devices, store policy, and permissions, not on whether the emulator passes.</p></td>
+          <td><ul><li>Submission verdict (Go/No-Go)</li><li>Actual device scenario results</li><li>Risks related to store surveys and permissions</li><li>Proposal to group blocked items into pilot scope</li></ul></td>
+          <td><span class="price">₩300,000 ~ ₩500,000 or Pilot $400</span><br>Within 1 week (schedule agreed upon)</td></tr>
+        <tr><td><a href="/en/offers/hybridquote.html">Capacitor Migration Scoping Workshop (Cordova Apps)</a><br>The scope of man-hours, risks, and step-by-step contracts required to migrate Cordova apps to Capacitor will be determined in a 90-minute workshop.
+          <p>We hear about the number of plugins, native custom code, and iOS and Android coverage, and document which size (S, M, L, or XL) the project is and what is excluded.</p></td>
+          <td><ul><li>Scope and Exclusion Agreement</li><li>Effort range and list of prerequisites</li><li>Phased Contract Proposal (Diagnosis, Emergency Response, Migration)</li></ul></td>
+          <td><span class="price">₩300,000 (fixed)</span><br> 90 minutes workshop + 2 business days for documentation</td></tr>
+        <tr><td><a href="/en/offers/plugmap.html">Cordova plugin replacement map</a><br> Capacitor replacement candidates and risk levels are summarized in a table for each Cordova plugin currently being used.
+          <p>It works well as evidence for deciding whether to start a migration project or outsource it.</p></td>
+          <td><ul><li>1 to 3 alternatives per plugin</li><li>Criticality (Blocked, Replaceable, Requires Rewrite)</li><li>Relative comparison of expected effort</li><li>Recommendation on whether to start the migration</li></ul></td>
+          <td><span class="price">₩200,000 ~ ₩500,000</span><br>3-7 business days (proportional to number of plugins)</td></tr>
+        <tr><td><a href="/en/offers/nightwatch.html">Release Week Production Pilot</a><br>We reproduce a type of production failure in the Ionic, Capacitor, and WebView apps on a real device and provide documentation with correction directions.
+          <p>We focus on one type of failure and start by trying to reproduce it on real devices.</p></td>
+          <td><ul><li>Diagnosis of one failure type</li><li>Reproduction on a real device</li><li>Diagnostic Documentation and Patch Directions</li></ul></td>
+          <td><span class="price">$400 (approximately 6h / 1 week)</span><br> Within 7 days after payment</td></tr>
+        <tr><td><a href="/en/offers/threadsmith.html">Threads 12-sheet analysis report</a><br>Meta insight data from your Threads account will be analyzed using 12-sheet Excel.
+          <p>Accounts are analyzed using the publicly available Threads Analyzer engine.</p></td>
+          <td><ul><li>One 12-sheet Excel workbook</li><li>Summary of mean and median differences</li><li>Analysis by time period and number of characters</li></ul></td>
+          <td><span class="price">₩50,000 ~ ₩100,000</span><br>1-3 days (after cooperation is completed)</td></tr>
+        <tr><td><a href="/en/offers/iosgate.html">iOS 26 SDK upload blocking diagnosis</a><br>We lay out where hybrid apps that cannot upload builds to the App Store because of the Xcode 26 requirements are blocked, and the cost range to resolve it.
+          <p>Builds uploaded to App Store Connect on or after April 28, 2026 must meet the Xcode 26 and iOS 26 SDK requirements.</p></td>
+          <td><ul><li>Determination of whether upload is blocked or not</li><li>Candidate cause on toolchain and plugin side</li><li>Which fits: an emergency patch or a migration to Capacitor</li><li>One-line summary for sharing with management</li></ul></td>
+          <td><span class="price">₩150,000 ~ ₩300,000</span><br>2-4 business days</td></tr>
       </tbody>
     </table></div>
     <h2 id="automation">TypeScript automation and CI</h2>
     <p>We automate tasks that were always done by hand, such as cron jobs, CI, and sheet and mail integration, with TypeScript.</p>
     <div class="ls-table-scroll"><table class="ls-table catalog">
-      <thead><tr><th scope="col">Product</th><th scope="col">Price and delivery date</th></tr></thead>
+      <thead><tr><th scope="col">Product</th><th scope="col">What you get</th><th scope="col">Price and delivery date</th></tr></thead>
       <tbody>
-        <tr><td><a href="/en/offers/auto-cron-worker.html">Building a TypeScript cron worker</a><br> We build one TypeScript job that runs on a set schedule and deploy it to whichever fits: Cloudflare Cron, GitHub Actions, or a server crontab.</td><td><span class="price">₩400,000 ~ ₩1,200,000</span><br>3-10 business days (job complexity)</td></tr>
-        <tr><td><a href="/en/offers/auto-angular-ci.html">Angular/TypeScript CI pipeline</a><br>Every time a PR is raised, lint, test, and build run, and if any of them fail, the merge is blocked.</td><td><span class="price">₩300,000 ~ ₩800,000</span><br>2-5 business days</td></tr>
-        <tr><td><a href="/en/offers/auto-sheet-sync.html">Two-way sync with Google Sheets and API</a><br> The operations team uses the familiar Google Sheet, and the sheet contents are aligned with the API at regular intervals.</td><td><span class="price">₩500,000 ~ ₩1,500,000</span><br>1-2 weeks</td></tr>
-        <tr><td><a href="/en/offers/auto-gmail-triage.html">Gmail labeling and archiving automation</a><br> We label Gmail messages according to rules, and automatically archive and organize them once a day.</td><td><span class="price">₩200,000 ~ ₩600,000</span><br>3-7 business days</td></tr>
-        <tr><td><a href="/en/offers/auto-rss-pipeline.html">RSS News Draft Pipeline</a><br>We collect RSS and news at a set interval, pick only the items that meet the conditions, and queue them as drafts.</td><td><span class="price">₩400,000 ~ ₩1,000,000</span><br>1-2 weeks</td></tr>
-        <tr><td><a href="/en/offers/auto-health-cron.html">API/Web Health Check Cron</a><br>Sends requests to APIs and websites every minute or hour, and notifies after consecutive failures.</td><td><span class="price">₩150,000 ~ ₩400,000</span><br>2-4 business days</td></tr>
-        <tr><td><a href="/en/offers/auto-i18n-sync.html">Angular i18n key sync bot</a><br>Finds missing and unused keys in the ko, en, and ja translation JSON on every PR.</td><td><span class="price">₩200,000 ~ ₩500,000</span><br>2-5 business days</td></tr>
-        <tr><td><a href="/en/offers/auto-e2e-nightly.html">Nightly E2E test cron (Playwright, Cypress)</a><br> We run the core screen E2E test every night, and if it fails, we will send you a link to the report.</td><td><span class="price">₩500,000 ~ ₩1,500,000</span><br>1 to 3 weeks</td></tr>
-        <tr><td><a href="/en/offers/auto-release-bot.html">Release Notes Auto-Draft Bot</a><br> When you add a tag or merge, we create a CHANGELOG draft from the commit history and open it as a PR.</td><td><span class="price">₩200,000 ~ ₩450,000</span><br>2-5 business days</td></tr>
-        <tr><td><a href="/en/offers/auto-form-webhook.html">Inquiry form webhook integration (Sheet, Slack, CRM)</a><br> When an inquiry comes in from the landing page, we send it to Sheets, Slack, and CRM right away or in batches.</td><td><span class="price">₩250,000 ~ ₩700,000</span><br>3-7 business days</td></tr>
+        <tr><td><a href="/en/offers/auto-cron-worker.html">Building a TypeScript cron worker</a><br> We build one TypeScript job that runs on a set schedule and deploy it to whichever fits: Cloudflare Cron, GitHub Actions, or a server crontab.
+          <p>It suits jobs such as daily reports, API polling, and sheet syncing, and if it fails, you are notified by email or Slack.</p></td>
+          <td><ul><li>1 page of job specification (input, output, handling in case of failure)</li><li>TypeScript implementation and environment variable list</li><li>Register in one of cron, Actions, or Workers cron</li><li>1 channel for failure notification (email or webhook)</li></ul></td>
+          <td><span class="price">₩400,000 ~ ₩1,200,000</span><br>3-10 business days (job complexity)</td></tr>
+        <tr><td><a href="/en/offers/auto-angular-ci.html">Angular/TypeScript CI pipeline</a><br>Every time a PR is raised, lint, test, and build run, and if any of them fail, the merge is blocked.
+          <p>By pinning the Node version and setting up caching and build artifact storage, we cut down on builds that work locally but break only in CI.</p></td>
+          <td><ul><li>Workflow YAML for push and PR</li><li>npm ci, lint, test, build steps</li><li>Node version fixed or version specific matrix</li><li>Instructions on how to run and troubleshoot problems in README</li></ul></td>
+          <td><span class="price">₩300,000 ~ ₩800,000</span><br>2-5 business days</td></tr>
+        <tr><td><a href="/en/offers/auto-sheet-sync.html">Two-way sync with Google Sheets and API</a><br> The operations team uses the familiar Google Sheet, and the sheet contents are aligned with the API at regular intervals.
+          <p>The sheet stays as the operating screen, and a nightly batch keeps the two sides in sync.</p></td>
+          <td><ul><li>Column and Field Mapping Table</li><li>Choose between incremental and full synchronization</li><li>Priority in case of conflict (sheet first or API first)</li><li>Execution schedule and failure log sheet</li></ul></td>
+          <td><span class="price">₩500,000 ~ ₩1,500,000</span><br>1-2 weeks</td></tr>
+        <tr><td><a href="/en/offers/auto-gmail-triage.html">Gmail labeling and archiving automation</a><br> We label Gmail messages according to rules, and automatically archive and organize them once a day.
+          <p>Classification is done by rules and LLM is used as an assistant only when necessary to avoid increasing costs.</p></td>
+          <td><ul><li>label rule set</li><li>Cleanup work done once a day</li><li>Processing Record Sheet</li><li>Exception list for misclassified mail</li></ul></td>
+          <td><span class="price">₩200,000 ~ ₩600,000</span><br>3-7 business days</td></tr>
+        <tr><td><a href="/en/offers/auto-rss-pipeline.html">RSS News Draft Pipeline</a><br>We collect RSS and news at a set interval, pick only the items that meet the conditions, and queue them as drafts.
+          <p>If you include auto-posting, you may run into platform policy, so the default scope is up to saving drafts.</p></td>
+          <td><ul><li>Source list and filter rules</li><li>Scheduled collection job</li><li>Draft storage (choose between Sheets, Notion, or Markdown)</li><li>Remove duplicate URLs</li></ul></td>
+          <td><span class="price">₩400,000 ~ ₩1,000,000</span><br>1-2 weeks</td></tr>
+        <tr><td><a href="/en/offers/auto-health-cron.html">API/Web Health Check Cron</a><br>Sends requests to APIs and websites every minute or hour, and notifies after consecutive failures.
+          <p>Status codes and response times are recorded with TypeScript fetch, and after a set number of consecutive failures, an alert goes to one of email, Slack, or a Discord webhook.</p></td>
+          <td><ul><li>List of URLs to check</li><li>Execution cycle (cron expression)</li><li>1 notification channel</li><li>Record recent results (sheet or JSON)</li></ul></td>
+          <td><span class="price">₩150,000 ~ ₩400,000</span><br>2-4 business days</td></tr>
+        <tr><td><a href="/en/offers/auto-i18n-sync.html">Angular i18n key sync bot</a><br>Finds missing and unused keys in the ko, en, and ja translation JSON on every PR.
+          <p>Compares the keys between the translation files of the Angular app and causes CI to fail if there are missing or extra keys.</p></td>
+          <td><ul><li>Key comparison script (TypeScript)</li><li>Add CI step</li><li>Report file</li><li>Base language settings</li></ul></td>
+          <td><span class="price">₩200,000 ~ ₩500,000</span><br>2-5 business days</td></tr>
+        <tr><td><a href="/en/offers/auto-e2e-nightly.html">Nightly E2E test cron (Playwright, Cypress)</a><br> We run the core screen E2E test every night, and if it fails, we will send you a link to the report.
+          <p>Lower maintenance costs by covering only 1-3 core scenarios such as payment and login, rather than covering all screens.</p></td>
+          <td><ul><li>1-3 smoke scenarios</li><li>CI nightly execution</li><li>Screenshots and trace files</li><li>Failure notification 1 channel</li></ul></td>
+          <td><span class="price">₩500,000 ~ ₩1,500,000</span><br>1 to 3 weeks</td></tr>
+        <tr><td><a href="/en/offers/auto-release-bot.html">Release Notes Auto-Draft Bot</a><br> When you add a tag or merge, we create a CHANGELOG draft from the commit history and open it as a PR.
+          <p>It assumes a person will polish the draft, and it does not automate deployment.</p></td>
+          <td><ul><li>tag and release trigger</li><li>CHANGELOG section template</li><li>PR body draft</li><li>Label rule for selecting commits to remove from notes</li></ul></td>
+          <td><span class="price">₩200,000 ~ ₩450,000</span><br>2-5 business days</td></tr>
+        <tr><td><a href="/en/offers/auto-form-webhook.html">Inquiry form webhook integration (Sheet, Slack, CRM)</a><br> When an inquiry comes in from the landing page, we send it to Sheets, Slack, and CRM right away or in batches.
+          <p>We also add a honeypot against spam and a request rate limit.</p></td>
+          <td><ul><li>Incoming API (Serverless or Workers)</li><li>Forwarding to a sheet or email</li><li>Request limit and honeypot</li><li>Inquiry notifications to 1 channel</li></ul></td>
+          <td><span class="price">₩250,000 ~ ₩700,000</span><br>3-7 business days</td></tr>
       </tbody>
     </table></div>
     <h2 id="social">Automation of content and social operations</h2>
     <p>Automates draft collection, approval, link and SEO checks. Posting is done only after human approval, and there is no automatic posting or scraping that violates the platform terms and conditions.</p>
     <div class="ls-table-scroll"><table class="ls-table catalog">
-      <thead><tr><th scope="col">Product</th><th scope="col">Price and delivery date</th></tr></thead>
+      <thead><tr><th scope="col">Product</th><th scope="col">What you get</th><th scope="col">Price and delivery date</th></tr></thead>
       <tbody>
-        <tr><td><a href="/en/offers/social-calendar-sheet.html">Automation of content calendar (sheet) operation</a><br> We organize the drafts and scheduled times written in the sheet into an approval queue.</td><td><span class="price">₩300,000 ~ ₩800,000</span><br>5-10 business days</td></tr>
-        <tr><td><a href="/en/offers/social-draft-queue.html">Automate blog draft queue</a><br>We gather topics from RSS, Notion, and Sheets and save them as Markdown or CMS drafts.</td><td><span class="price">₩400,000 ~ ₩1,000,000</span><br>1-2 weeks</td></tr>
-        <tr><td><a href="/en/offers/social-utm-tracker.html">Automation of UTM/Campaign link management</a><br> We create a UTM link for each campaign, record it in the sheet, and periodically check whether the link still works.</td><td><span class="price">₩200,000 ~ ₩500,000</span><br>3-7 business days</td></tr>
-        <tr><td><a href="/en/offers/social-mention-digest.html">Daily digest of brand mentions</a><br> We collect brand mentions and keywords from public searches and official APIs and send you a daily summary email.</td><td><span class="price">₩300,000 ~ ₩900,000</span><br>1-2 weeks</td></tr>
-        <tr><td><a href="/en/offers/social-approval-slack.html">Post approval bot (Slack/Mail)</a><br> When the draft arrives, click Approve or Reject in Slack or email, and the results are left on the sheet.</td><td><span class="price">₩350,000 ~ ₩800,000</span><br>5-10 business days</td></tr>
-        <tr><td><a href="/en/offers/social-newsletter-digest.html">Newsletter draft from your company blog</a><br> We collect RSS only from blogs you run and turn it into a weekly newsletter draft.</td><td><span class="price">₩250,000 ~ ₩600,000</span><br>3-7 business days</td></tr>
-        <tr><td><a href="/en/offers/social-seo-check-cron.html">Blog SEO Health Cron</a><br> We check the title, og tags, sitemap, and broken links of your site every week and send the results to you by email.</td><td><span class="price">₩200,000 ~ ₩550,000</span><br>3-7 business days</td></tr>
-        <tr><td><a href="/en/offers/social-crosspost-draft.html">Draft package for each channel (based on 1 original text)</a><br> We create drafts for X, LinkedIn, Threads, and a newsletter from a single blog post.</td><td><span class="price">₩150,000 ~ ₩400,000 (template) / operation per case is separate</span><br> Template construction 3-5 days</td></tr>
-        <tr><td><a href="/en/offers/social-threads-schedule-assist.html">Threads Publish Time Helper</a><br> As a result of analyzing your Threads account, we will select the most responsive time slots and fill them into the 4-week calendar sheet.</td><td><span class="price">₩100,000 ~ ₩250,000 (when linked to report)</span><br>2-4 business days</td></tr>
-        <tr><td><a href="/en/offers/social-comment-mod-queue.html">Comments/Inquiries Moderation Queue</a><br> Comments and inquiries related to reports, prohibited words, and spam patterns are collected in one place and handled by the person in charge.</td><td><span class="price">₩300,000 ~ ₩900,000</span><br>1-2 weeks</td></tr>
+        <tr><td><a href="/en/offers/social-calendar-sheet.html">Automation of content calendar (sheet) operation</a><br> We organize the drafts and scheduled times written in the sheet into an approval queue.
+          <p>It does not replace your scheduled-posting tool; it adds an approval process.</p></td>
+          <td><ul><li>Sheet structure (channel, body, media, state)</li><li>Status flow (draft, review, approved, done)</li><li>Reminder and deadline notification 1 channel</li></ul></td>
+          <td><span class="price">₩300,000 ~ ₩800,000</span><br>5-10 business days</td></tr>
+        <tr><td><a href="/en/offers/social-draft-queue.html">Automate blog draft queue</a><br>We gather topics from RSS, Notion, and Sheets and save them as Markdown or CMS drafts.
+          <p>Automatically collects, summarizes, and saves drafts, and the editor presses the publish button.</p></td>
+          <td><ul><li>Up to 2 types of sources (RSS, sheet, folder)</li><li>Remove duplicate URLs</li><li>Save draft (repository, Notion, CMS draft API)</li><li>Editing checklist template</li></ul></td>
+          <td><span class="price">₩400,000 ~ ₩1,000,000</span><br>1-2 weeks</td></tr>
+        <tr><td><a href="/en/offers/social-utm-tracker.html">Automation of UTM/Campaign link management</a><br> We create a UTM link for each campaign, record it in the sheet, and periodically check whether the link still works.
+          <p>We align naming rules for marketing links and run link status checks automatically.</p></td>
+          <td><ul><li>UTM generator (sheet or small web form)</li><li>Campaign Master Sheet</li><li>Check link status once a week (200, 404)</li><li>Broken link notification</li></ul></td>
+          <td><span class="price">₩200,000 ~ ₩500,000</span><br>3-7 business days</td></tr>
+        <tr><td><a href="/en/offers/social-mention-digest.html">Daily digest of brand mentions</a><br> We collect brand mentions and keywords from public searches and official APIs and send you a daily summary email.
+          <p>We summarize which stories appeared today and where, using only permitted routes such as public RSS, official APIs and notification emails.</p></td>
+          <td><ul><li>List of keywords and accounts</li><li>Collected once a day</li><li>Summary mail or sheet</li><li>Source link for each item</li></ul></td>
+          <td><span class="price">₩300,000 ~ ₩900,000</span><br>1-2 weeks</td></tr>
+        <tr><td><a href="/en/offers/social-approval-slack.html">Post approval bot (Slack/Mail)</a><br> When the draft arrives, click Approve or Reject in Slack or email, and the results are left on the sheet.
+          <p>This product only creates an approval flow, and actual posting is done by the person in charge or linked to the official scheduler.</p></td>
+          <td><ul><li>Draft Receive Channel</li><li>Approve, Reject buttons</li><li>A record of who processed it and when</li><li>Rejection reason input field</li></ul></td>
+          <td><span class="price">₩350,000 ~ ₩800,000</span><br>5-10 business days</td></tr>
+        <tr><td><a href="/en/offers/social-newsletter-digest.html">Newsletter draft from your company blog</a><br> We collect RSS only from blogs you run and turn it into a weekly newsletter draft.
+          <p>A sending tool such as Stibee is connected to the client's account, and we stop at the draft.</p></td>
+          <td><ul><li>1 to 3 of your own RSS feeds</li><li>Weekly autorun</li><li>HTML or Markdown draft</li><li>Title and Summary Template</li></ul></td>
+          <td><span class="price">₩250,000 ~ ₩600,000</span><br>3-7 business days</td></tr>
+        <tr><td><a href="/en/offers/social-seo-check-cron.html">Blog SEO Health Cron</a><br> We check the title, og tags, sitemap, and broken links of your site every week and send the results to you by email.
+          <p>Regular checks of technical SEO basics only on sites owned by our clients.</p></td>
+          <td><ul><li>Check target (URL list or sitemap)</li><li>report of missing title, description, og</li><li>Internal 404 Sample</li><li>Weekly Mail Report</li></ul></td>
+          <td><span class="price">₩200,000 ~ ₩550,000</span><br>3-7 business days</td></tr>
+        <tr><td><a href="/en/offers/social-crosspost-draft.html">Draft package for each channel (based on 1 original text)</a><br> We create drafts for X, LinkedIn, Threads, and a newsletter from a single blog post.
+          <p>We adapt one piece of content to each channel's length and tone and produce a set of drafts.</p></td>
+          <td><ul><li>Character count template for each channel</li><li>Automatically attach UTM (optional)</li><li>Draft output (sheet or Markdown)</li><li>Checklist of prohibited expressions</li></ul></td>
+          <td><span class="price">₩150,000 ~ ₩400,000 (template) / operation per case is separate</span><br> Template construction 3-5 days</td></tr>
+        <tr><td><a href="/en/offers/social-threads-schedule-assist.html">Threads Publish Time Helper</a><br> As a result of analyzing your Threads account, we will select the most responsive time slots and fill them into the 4-week calendar sheet.
+          <p>We enter recommended posting times into a sheet based on ThreadSmith reports or Threads Analyzer results.</p></td>
+          <td><ul><li>Top recommended time slots</li><li>Time to avoid</li><li>4 week calendar sheet</li><li>Notes on character-count ranges</li></ul></td>
+          <td><span class="price">₩100,000 ~ ₩250,000 (when linked to report)</span><br>2-4 business days</td></tr>
+        <tr><td><a href="/en/offers/social-comment-mod-queue.html">Comments/Inquiries Moderation Queue</a><br> Comments and inquiries related to reports, prohibited words, and spam patterns are collected in one place and handled by the person in charge.
+          <p>Automatic deletion risks removing perfectly fine posts too, so comments and inquiries that look risky are collected for the person in charge to judge.</p></td>
+          <td><ul><li>List of forbidden words and patterns</li><li>Collection connection (based on available official paths)</li><li>Processing status flow</li><li>Processing history</li></ul></td>
+          <td><span class="price">₩300,000 ~ ₩900,000</span><br>1-2 weeks</td></tr>
       </tbody>
     </table></div>
     <h2>How to order</h2>

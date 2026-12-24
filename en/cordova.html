@@ -48,7 +48,7 @@
     },
     {
       "@type": "Offer",
-      "name": "Play 연장·정책 대응 안내",
+      "name": "타겟 API 36 대응 안내",
       "priceSpecification": {
         "@type": "PriceSpecification",
         "priceCurrency": "KRW",
@@ -56,7 +56,7 @@
         "maxPrice": 1500000,
         "valueAddedTaxIncluded": false
       },
-      "description": "연장 신청 체크리스트, 콘솔 증빙 정리, 로드맵 1페이지.",
+      "description": "타겟 API 36 대응 체크리스트, 콘솔 문구 정리, 로드맵 1페이지.",
       "availability": "https://schema.org/InStock",
       "url": "https://hwemo-chung.github.io/en/cordova.html"
     },
@@ -161,9 +161,9 @@
     <p>
       App Store Connect uploads require Xcode 26 or higher and the iOS 26 SDK. An old <code>cordova-ios</code> or an older build pipeline can block update submission altogether. Apps already installed are not removed from users' devices right away.
     </p>
-    <h3>Google Play Target API <span class="ls-fine">2026-08-31, extension application until 11/1</span></h3>
+    <h3>Google Play Target API <span class="ls-fine">in force since 2026-08-31; the extension period ended 2026-11-01</span></h3>
     <p>
-      New apps and updates must target Android 16 (API 36) or higher. There are exceptions for each form factor. If an existing app targets below Android 15 (API 35), its availability to new users on devices running a newer OS than the app's target is restricted. Not all users and all devices will be blocked. Depending on the app, you may be able to request an extension until 2026-11-01 in the Play Console.
+      New apps and updates must target Android 16 (API 36) or higher. There are exceptions for each form factor. If an existing app targets below Android 15 (API 35), its availability to new users on devices running a newer OS than the app's target is restricted. Not all users and all devices will be blocked. The extension period is over, so updates must now target API 36 or higher even if the app had been granted an extension.
     </p>
     <h3>Firebase Dynamic Links <span class="ls-fine">Service ended on 2025-08-25</span></h3>
     <p>
@@ -195,8 +195,8 @@
         Based on the public APK and store pages, we check iOS upload risk, the Play target, Cordova traces, and whether public deep links return 404. The estimated man-hours are provided only as a range and detailed patch procedures are not included. Traffic estimates are separate.
       </li>
       <li>
-        <strong>Play extension/policy response information: KRW 500,000 to KRW 1.5 million, per case.</strong>
-        We give you a checklist for the extension request due November 1, the scope of what we can do on your behalf, the console wording and supporting evidence compiled for you, and a one-page migration roadmap. The actual work takes tens of minutes to a few hours.
+        <strong>Target API 36 guidance: KRW 500,000 to KRW 1.5 million, per case.</strong>
+        We give you a checklist for raising the target API to 36, the scope of what we can do on your behalf, the console wording compiled for you, and a one-page migration roadmap. Fixing the build itself is part of the urgent target API upgrade below.
       </li>
       <li>
         <strong>Emergency target API increase (Android): 3 to 6 million won, per case.</strong>
@@ -219,7 +219,7 @@
         <strong>1. Free diagnosis.</strong> Takes the app name or store link and organizes iOS upload possibilities, Play targets, Cordova traces, and dead public links into one page. A detailed design of how to fix it is not included.
       </li>
       <li>
-        <strong>2. Urgent response.</strong> We guide you through the Play extension request or file it on your behalf. We can also do a minimal fix that only raises the target API, without migrating. For iOS, if a minimal fix is not possible due to SDK or build tool issues, we give you a migration quote right away.
+        <strong>2. Urgent response.</strong> For Play, we first check whether a minimal fix that only raises the target API to 36, without migrating, is possible. For iOS, if a minimal fix is not possible due to SDK or build tool issues, we give you a migration quote right away.
       </li>
       <li>
         <strong>3. Migration to Capacitor.</strong> We move the Cordova runtime and plugin layer to current versions. Most of the web UI code is reused as is. Signing and store uploads can be designed to stay under the customer's authority.
@@ -278,9 +278,9 @@
         </p>
       </details>
       <details>
-        <summary>Can’t I just apply for an extension?</summary>
+        <summary>Can I still apply for a Play extension?</summary>
         <p>
-          Extending Play only buys time. According to official information, you may be able to apply until 2026-11-01. The requirements do not go away and go up every year. There is no extension period for iOS SDK requirements.
+          No. The extension period for the target API 36 requirement ended on 2026-11-01. Updates must target API 36 or higher. The requirements do not go away and go up every year. There is no extension period for iOS SDK requirements.
         </p>
       </details>
       <details>

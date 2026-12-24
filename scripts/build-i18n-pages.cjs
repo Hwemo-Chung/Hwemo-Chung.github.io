@@ -31,13 +31,15 @@ const i18nSrc = read('i18n.js');
 const siteTranslations = vm.runInNewContext(
   i18nSrc.slice(i18nSrc.indexOf('const siteTranslations'), i18nSrc.indexOf('\n};\n', i18nSrc.indexOf('const siteTranslations')) + 3) + '\nsiteTranslations', {});
 
+const isNoindex = file => /<meta[^>]+name="robots"[^>]+noindex/i.test(read(file));
+
 // 대상: 번역이 있고 색인되는 페이지. noindex 는 만들지 않는다.
 const pages = Object.keys(content).filter(key => {
   const file = key.slice(1);
   if (SKIP.has(key) || !fs.existsSync(path.join(ROOT, file))) return false;
   const src = ((read(file).match(/<html[^>]*\blang="([a-z]{2})/i) || [])[1] || 'ko').toLowerCase();
   if (!LANGS.filter(l => l !== src).every(l => content[key][l])) return false;
-  return !/<meta[^>]+name="robots"[^>]+noindex/i.test(read(file));
+  return !isNoindex(file);
 });
 
 /** 원본 canonical 의 경로 형태(/offers/ 또는 /offers/iosgate.html)를 쓴다. */
@@ -170,7 +172,7 @@ function transform({ lang, map, st, variantPaths, origin, canonRoot, variantUrl,
   }
   for (const s of document.querySelectorAll('script[type="application/ld+json"]')) {
     try {
-      const swap = x => typeof x === 'string' ? (x === canonRoot ? variantUrl : x)
+      const swap = x => typeof x === 'string' ? (x === canonRoot ? variantUrl : map[norm(x)] || x)
         : Array.isArray(x) ? x.map(swap) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, swap(v)])) : x;
       const data = swap(JSON.parse(s.textContent));
       s.textContent = '\n' + JSON.stringify(data, null, 2) + '\n';

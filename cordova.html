@@ -43,9 +43,9 @@
       },
       {
         "@type": "Offer",
-        "name": "Play 연장·정책 대응 안내",
+        "name": "타겟 API 36 대응 안내",
         "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "KRW", "minPrice": 500000, "maxPrice": 1500000, "valueAddedTaxIncluded": false},
-        "description": "연장 신청 체크리스트, 콘솔 증빙 정리, 로드맵 1페이지.",
+        "description": "타겟 API 36 대응 체크리스트, 콘솔 문구 정리, 로드맵 1페이지.",
         "availability": "https://schema.org/InStock",
         "url": "https://hwemo-chung.github.io/cordova.html"
       },
@@ -138,12 +138,13 @@
       오래된 <code>cordova-ios</code>나 구형 빌드 파이프라인으로는 업데이트 제출 자체가 막힐 수 있습니다.
       이미 설치된 앱이 사용자 기기에서 바로 지워지지는 않습니다.
     </p>
-    <h3>Google Play 타겟 API <span class="ls-fine">2026-08-31, 연장 신청은 11/1까지</span></h3>
+    <h3>Google Play 타겟 API <span class="ls-fine">2026-08-31 적용, 연장 기한 2026-11-01 종료</span></h3>
     <p>
-      신규 앱과 업데이트는 Android 16(API 36) 이상을 타겟해야 합니다. 폼팩터별 예외가 있습니다.
+      신규 앱과 업데이트는 Android 16(API 36) 이상을 타겟해야 합니다.
+      폼팩터별 예외가 있습니다.
       기존 앱이 Android 15(API 35) 미만을 타겟하면, 앱 타겟보다 높은 OS 기기를 쓰는 신규 사용자에게 제공이 제한됩니다.
       모든 사용자와 모든 기기가 막히지는 않습니다.
-      앱에 따라 Play Console에서 2026-11-01까지 연장을 신청할 수 있습니다.
+      연장 기한이 지났으므로, 연장을 받았던 앱도 업데이트를 올리려면 API 36 이상을 타겟해야 합니다.
     </p>
     <h3>Firebase Dynamic Links <span class="ls-fine">2025-08-25 서비스 종료</span></h3>
     <p>
@@ -180,9 +181,9 @@
         예상 공수는 범위로만 알려 드리고 상세 패치 절차는 넣지 않습니다. 유입 추정은 별도입니다.
       </li>
       <li>
-        <strong>Play 연장·정책 대응 안내: 50만~150만 원, 건별.</strong>
-        11월 1일 연장 신청 체크리스트와 대행 범위, 콘솔 문구와 증빙 정리, 마이그레이션 로드맵 1페이지를 드립니다.
-        실제 작업은 수십 분에서 수 시간 걸립니다.
+        <strong>타겟 API 36 대응 안내: 50만~150만 원, 건별.</strong>
+        타겟 API를 36으로 올릴 때 확인할 체크리스트와 대행 범위, 콘솔 문구 정리, 마이그레이션 로드맵 1페이지를 드립니다.
+        빌드를 직접 고치는 작업은 아래 긴급 타겟 API 상향에 들어갑니다.
       </li>
       <li>
         <strong>긴급 타겟 API 상향 (Android): 300만~600만 원, 건별.</strong>
@@ -210,8 +211,7 @@
         고치는 방법의 상세 설계는 넣지 않습니다.
       </li>
       <li>
-        <strong>2. 급한 대응.</strong> Play 연장 신청을 안내하거나 대행합니다. 이전 없이 타겟 API만 올리는 최소 대응도 할 수 있습니다.
-        iOS는 SDK나 빌드 도구 문제로 최소 대응이 안 되면 바로 이전 견적을 드립니다.
+        <strong>2. 급한 대응.</strong> Play는 이전 없이 타겟 API만 36으로 올리는 최소 대응이 되는지 먼저 봅니다. iOS는 SDK나 빌드 도구 문제로 최소 대응이 안 되면 바로 이전 견적을 드립니다.
       </li>
       <li>
         <strong>3. Capacitor 이전.</strong> Cordova 런타임과 플러그인 계층을 현행 버전으로 옮깁니다.
@@ -285,10 +285,13 @@
         </p>
       </details>
       <details>
-        <summary>연장 신청만 하면 되지 않나요?</summary>
+        <summary>지금도 Play 연장을 신청할 수 있나요?</summary>
         <p>
-          Play 연장은 시간을 벌어 줄 뿐입니다. 공식 안내상 2026-11-01까지 신청할 수 있는 경우가 있습니다.
-          요건은 없어지지 않고 해마다 올라갑니다. iOS SDK 요건에는 연장 제도가 없습니다.
+          아니요.
+          타겟 API 36 요건의 연장 기한은 2026-11-01에 끝났습니다.
+          업데이트를 올리려면 API 36 이상을 타겟해야 합니다.
+          요건은 없어지지 않고 해마다 올라갑니다.
+          iOS SDK 요건에는 연장 제도가 없습니다.
         </p>
       </details>
       <details>

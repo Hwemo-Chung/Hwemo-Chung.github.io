@@ -130,6 +130,46 @@
       </div>
     </section>
   </div>
+
+  <section class="about-tool">
+    <h2>토큰과 CSV 중 무엇을 쓸까요</h2>
+    <table class="data">
+      <thead><tr><th></th><th>토큰</th><th>사용량 CSV</th></tr></thead>
+      <tbody>
+        <tr><td>맞는 경우</td><td>이번 달 사용량을 바로 확인할 때</td><td>토큰을 만들기 어렵거나 받아 둔 보고서가 있을 때</td></tr>
+        <tr><td>볼 수 있는 기간</td><td>한 달씩, 최근 24개월까지</td><td>보고서에 담긴 기간</td></tr>
+        <tr><td>필요한 권한</td><td>개인은 Plan 읽기, 조직은 Administration 읽기</td><td>GitHub 결제 화면을 볼 수 있는 계정</td></tr>
+        <tr><td>데이터가 가는 곳</td><td>이 브라우저에서 api.github.com으로만 요청합니다</td><td>파일을 이 브라우저 안에서만 읽습니다</td></tr>
+      </tbody>
+    </table>
+    <p>따로 내려받는 프로그램이나 모델은 없습니다.</p>
+
+    <h2>토큰을 만드는 순서</h2>
+    <ol>
+      <li>GitHub의 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained 토큰 만들기</a> 화면을 엽니다. 조직 사용량을 보려면 Resource owner에서 그 조직을 고릅니다.</li>
+      <li>개인 계정은 Plan 권한을, 조직은 Administration 권한을 Read-only로 정합니다. 다른 권한은 필요하지 않습니다. 권한 목록은 <a href="https://docs.github.com/en/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens" target="_blank" rel="noopener">GitHub 문서</a>에 있습니다.</li>
+      <li>만든 토큰을 위 칸에 붙여 넣고 달을 고른 뒤 「불러오기」를 누릅니다.</li>
+    </ol>
+    <p>토큰은 「이 브라우저에 토큰 기억하기」를 켠 경우에만 이 브라우저에 남습니다. 체크를 풀면 바로 지워집니다. 여럿이 쓰는 컴퓨터에서는 켜지 마세요.</p>
+
+    <h2>CSV를 받는 곳</h2>
+    <p>GitHub 설정의 Billing and licensing에서 AI usage 화면을 열고 Get usage report를 누릅니다. 보고서가 준비되면 메일로 링크가 옵니다. 링크는 24시간 뒤에 만료되고, AI usage 보고서 하나에는 31일까지 담깁니다. 자세한 내용은 <a href="https://docs.github.com/en/billing/reference/billing-reports" target="_blank" rel="noopener">GitHub 결제 보고서 문서</a>에 있습니다.</p>
+    <p>파일에는 date와 quantity 열이 있어야 합니다. Actions처럼 Copilot과 상관없는 줄은 빼고 계산합니다. 사용자별 사용량은 나눠서 보여 주지 않습니다.</p>
+
+    <h2>정가 금액과 청구액이 다른 이유</h2>
+    <p>「정가 금액」은 쓴 양을 모두 정가로 계산한 값입니다. 요금제에 포함된 몫은 「포함분 할인」으로 빠집니다. 남은 금액이 「청구액」입니다. 포함된 양 안에서만 썼다면 청구액은 $0입니다.</p>
+    <p>월 예산은 청구액과 비교합니다. 이번 달을 볼 때는 오늘까지의 하루 평균으로 월말 청구액도 추정합니다. 날짜는 UTC 기준이라 한국 시간으로 오전 9시에 하루가 바뀝니다.</p>
+
+    <h2>불러오지 못할 때</h2>
+    <dl>
+      <dt>토큰이 맞지 않거나 만료됐습니다</dt>
+      <dd>토큰을 새로 만들어 붙여 넣으세요.</dd>
+      <dt>이 토큰에는 결제 정보를 읽을 권한이 없습니다</dt>
+      <dd>토큰 설정에서 개인은 Plan, 조직은 Administration 읽기 권한을 추가하세요.</dd>
+      <dt>이 계정으로 직접 결제한 Copilot 사용량이 없습니다</dt>
+      <dd>회사가 나눠 준 Copilot은 개인 계정으로 조회되지 않습니다. 「조직」을 고르고 조직 이름을 넣으세요. 조직 소유자나 결제 관리자의 토큰이 필요합니다. 엔터프라이즈 전체를 한 번에 보는 기능은 없습니다.</dd>
+    </dl>
+  </section>
 </main>
 
 <footer class="foot">

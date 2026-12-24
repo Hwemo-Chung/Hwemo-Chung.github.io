@@ -28,6 +28,56 @@
   <meta property="og:image" content="https://hwemo-chung.github.io/assets/og-lumos.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="robots" content="index, follow, max-image-preview:large">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Lumos services and pricing",
+    "url": "https://hwemo-chung.github.io/en/sales/",
+    "description": "These are the services and prices provided by Lumos. Legacy Hybrid App Diagnosis, Capacitor Migration, Production Retainer, Threads Report. Diagnosis is free for up to 10 companies and only identifies what is blocking you.",
+    "provider": {
+      "@id": "https://hwemo-chung.github.io/#person"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Lumos services and pricing",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Legacy hybrid app diagnosis",
+            "url": "https://hwemo-chung.github.io/en/cordova.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Production maintenance",
+            "url": "https://hwemo-chung.github.io/retainer.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Claude Code onboarding training (for companies in Japan, in Japanese)",
+            "url": "https://hwemo-chung.github.io/claude-code-kenshu.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "42 productized services",
+            "url": "https://hwemo-chung.github.io/en/offers/"
+          }
+        }
+      ]
+    }
+  }
+  </script>
 </head>
 <body class="ls">
   <a class="ls-skip" href="#main" data-i18n="common.skip">Skip to content</a>
@@ -66,7 +116,7 @@
     <ul class="ls-dash">
       <li>
         <strong>Legacy Hybrid App Diagnosis.</strong>
-        We check public sources to see whether your app is affected by the iOS upload requirements, the Play target API, and the discontinued Firebase Dynamic Links. We quote fix work by scope, from Play extension guidance to Capacitor migration. We work in Korean and Japanese.
+        We check public sources to see whether your app is affected by the iOS upload requirements, the Play target API, and the discontinued Firebase Dynamic Links. We quote fix work by scope, from target API 36 guidance to Capacitor migration. We work in Korean and Japanese.
         <a href="/en/cordova.html">Diagnostic Guide</a>
       </li>
       <li>
@@ -112,7 +162,7 @@
         <strong>Apple SDK, from 2026-04-28.</strong> Upload requires Xcode 26 and iOS 26 SDK and may prevent hotfix submission. Apps that are already installed will not be deleted from your device.
       </li>
       <li>
-        <strong>Play target API, 2026-08-31 (extension application until 11/1).</strong> New apps and updates require API 36. If your existing app is below API 35, its availability to new users on OS devices higher than your app target will be limited. It is not blocked for all new users and devices worldwide.
+        <strong>Play target API, in force since 2026-08-31 (the extension period ended 2026-11-01).</strong> New apps and updates require API 36. If your existing app is below API 35, its availability to new users on OS devices higher than your app target will be limited. It is not blocked for all new users and devices worldwide.
       </li>
       <li>
         <strong>Firebase Dynamic Links, shut down 2025-08-25.</strong> <code>page.link</code> Their links may return 404. They are only worth recovering if they still bring in traffic, and not all apps are losing sales right now.

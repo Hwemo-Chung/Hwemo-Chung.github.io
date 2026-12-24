@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Fill missing Open Graph / Twitter / robots tags from each page's own <title>, description and canonical,
 add a WebApplication JSON-LD block to each tool page that has no JSON-LD,
-then rebuild sitemap.xml from the indexable pages. Idempotent: existing tags are left alone.
+then rebuild sitemap.xml from the indexable pages (legal pages and ads.html stay out of it).
+<lastmod> moves only when a page's title, description or visible text changed. Idempotent: existing tags are left alone.
 Usage: python3 tools/seo_build.py"""
 import datetime, html, json, pathlib, re, subprocess
 
@@ -12,6 +13,8 @@ NOINDEX = {'404.html', 'hotlauncher.html', 'hot-launcher/index.html', 'HotLaunch
            'google91df428475f19f42.html', }
 # Same pattern as site_check.py. Legal pages keep whatever robots tag they have.
 LEGAL = re.compile(r'^(pp|tokushoho|[a-z]+-privacy)\.html$')
+# Indexable, but not worth a crawl request.
+NO_SITEMAP = {'ads.html'}
 ROBOTS = 'index, follow, max-image-preview:large'
 MEDIA, UTIL = 'MultimediaApplication', 'UtilitiesApplication'
 # tools/ORDER group -> schema.org applicationCategory. A new group fails here until it is given one.
@@ -26,11 +29,33 @@ def og_image(rel):
     return BASE + 'assets/og-lumos.png'
 
 
-def lastmod(path):
-    out = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', str(path)], cwd=root, capture_output=True, text=True).stdout.strip()
-    # Uncommitted pages are being published today.
-    dirty = subprocess.run(['git', 'status', '--porcelain', '--', str(path)], cwd=root, capture_output=True, text=True).stdout.strip()
-    return datetime.date.today().isoformat() if dirty or not out else out
+def url_of(rel):
+    return BASE + (rel[:-len('index.html')] if rel.endswith('index.html') else rel)
+
+
+def git(*args):
+    return subprocess.run(['git', *args], cwd=root, capture_output=True, text=True).stdout
+
+
+def content(src):
+    """Title, description and visible text. Tags, scripts and styles are not content."""
+    head = re.findall(r'<title>([^<]+)</title>|<meta name="description" content="([^"]+)"', src.split('</head>')[0])
+    body = re.sub(r'(?s)<(script|style)\b.*?</\1>|<!--.*?-->|<[^>]+>', ' ', src.partition('</head>')[2])
+    return ' '.join((' '.join(a + b for a, b in head) + ' ' + html.unescape(body)).split())
+
+
+# The last committed sitemap holds the date each page's content last changed.
+sitemap_rev = git('log', '-1', '--format=%H', '--', 'sitemap.xml').strip()
+published = dict(re.findall(r'<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>', git('show', f'{sitemap_rev}:sitemap.xml')))
+
+
+def lastmod(rel, url, src):
+    now = content(src)
+    if url in published and content(git('show', f'{sitemap_rev}:{rel}')) == now:
+        return published[url]
+    if content(git('show', f'HEAD:{rel}')) == now:
+        return git('log', '-1', '--format=%cs', '--', rel).strip()
+    return datetime.date.today().isoformat()  # not committed yet: published today
 
 
 category, group = {}, None
@@ -53,8 +78,10 @@ for p in sorted(root.rglob('*.html')):
     canonical = re.search(r'<link rel="canonical" href="([^"]+)"', head)
     title = re.search(r'<title>([^<]+)</title>', head)
     desc = re.search(r'<meta name="description" content="([^"]+)"', head)
-    if canonical:
-        urls.append((canonical.group(1), lastmod(p)))
+    if canonical and canonical.group(1) != url_of(rel):
+        continue  # the page names another URL as the one to index
+    if canonical and not LEGAL.match(rel) and rel not in NO_SITEMAP:
+        urls.append((canonical.group(1), lastmod(rel, canonical.group(1), src)))
     if not (canonical and title and desc):
         continue
     t, d, u = html.unescape(title.group(1)), html.unescape(desc.group(1)), canonical.group(1)

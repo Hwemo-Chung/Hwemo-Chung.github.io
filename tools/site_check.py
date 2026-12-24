@@ -40,6 +40,14 @@ problems = []
 for rel, html in pages():
     if rel in NOINDEX:
         continue
+    for href in re.findall(r'(?:href|src)="([^"#?]+)', html):
+        if href.startswith(('mailto:', 'tel:', 'data:', 'javascript:', 'blob:')) or '${' in href:
+            continue
+        u = urlparse(urljoin(url_of(rel), href))
+        if u.netloc and u.netloc != urlparse(BASE).netloc:
+            continue
+        if not exists(unquote(u.path)):
+            problems.append(f'{rel}: broken link {href}')
     head = html.split('</head>')[0]
     if 'name="robots" content="noindex' in head:
         continue
@@ -59,14 +67,6 @@ for rel, html in pages():
     m = need['canonical']
     if m and m.group(1) != url_of(rel) and rel != '404.html':
         problems.append(f'{rel}: canonical {m.group(1)} != {url_of(rel)}')
-    for href in re.findall(r'(?:href|src)="([^"#?]+)', html):
-        if href.startswith(('mailto:', 'tel:', 'data:', 'javascript:', 'blob:')) or '${' in href:
-            continue
-        u = urlparse(urljoin(url_of(rel), href))
-        if u.netloc and u.netloc != urlparse(BASE).netloc:
-            continue
-        if not exists(unquote(u.path)):
-            problems.append(f'{rel}: broken link {href}')
 
 for rel, html in pages():
     for pid in CLOSED_ADSENSE:

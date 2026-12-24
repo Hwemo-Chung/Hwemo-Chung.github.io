@@ -28,6 +28,56 @@
   <meta property="og:image" content="https://hwemo-chung.github.io/assets/og-lumos.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="robots" content="index, follow, max-image-preview:large">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Lumos サービスと価格",
+    "url": "https://hwemo-chung.github.io/ja/sales/",
+    "description": "Lumos が提供するサービスと価格です。レガシーハイブリッドアプリの診断、Capacitorへの移行、本番リテーナ、Threadsレポート。診断は10社まで無料で、何が詰まっているかだけを整理します。",
+    "provider": {
+      "@id": "https://hwemo-chung.github.io/#person"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Lumos サービスと価格",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "レガシーハイブリッドアプリ診断",
+            "url": "https://hwemo-chung.github.io/ja/cordova.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "本番メンテナンス",
+            "url": "https://hwemo-chung.github.io/ja/retainer.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Claude Code 導入研修（日本法人向け・日本語）",
+            "url": "https://hwemo-chung.github.io/claude-code-kenshu.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "商品化した作業42種",
+            "url": "https://hwemo-chung.github.io/ja/offers/"
+          }
+        }
+      ]
+    }
+  }
+  </script>
 </head>
 <body class="ls">
   <a class="ls-skip" href="#main" data-i18n="common.skip">本文へ移動</a>
@@ -66,7 +116,7 @@
     <ul class="ls-dash">
       <li>
         <strong>レガシーハイブリッドアプリ診断。</strong>
-        iOS アップロード要件、Play ターゲット API、終了した Firebase Dynamic Links にアプリがかかるかどうかを公開資料で確認します。修正作業は、Play 延長のご案内から Capacitor 移行まで範囲別にお見積もりいたします。韓国語と日本語で対応します。
+        iOS アップロード要件、Play ターゲット API、終了した Firebase Dynamic Links にアプリがかかるかどうかを公開資料で確認します。修正作業は、ターゲット API 36 対応のご案内から Capacitor 移行まで範囲別にお見積もりいたします。韓国語と日本語で対応します。
         <a href="/ja/cordova.html">診断ガイド</a>
       </li>
       <li>
@@ -112,7 +162,7 @@
         <strong>Apple SDK、2026-04-28から。</strong> アップロードに Xcode 26 と iOS 26 SDK が必要で、修正プログラムの送信が妨げられることがあります。すでにインストールされているアプリはデバイスから削除されません。
       </li>
       <li>
-        <strong>Play Target API、2026-08-31（延長申請は11/1まで）。</strong> 新規アプリとアップデートには API 36 が必要です。既存のアプリがAPI 35未満の場合、アプリターゲットよりも高いOSデバイスの新規ユーザーに提供が制限されます。世界中のすべての新規ユーザーとすべての端末でブロックされるわけではありません。
+        <strong>Play ターゲット API、2026-08-31 適用（延長期限は 2026-11-01 に終了）。</strong> 新規アプリとアップデートには API 36 が必要です。既存のアプリがAPI 35未満の場合、アプリターゲットよりも高いOSデバイスの新規ユーザーに提供が制限されます。世界中のすべての新規ユーザーとすべての端末でブロックされるわけではありません。
       </li>
       <li>
         <strong>Firebase Dynamic Links, 2025-08-25 終了。</strong> <code>page.link</code> アドレスが 404 を返す場合があります。流入がある場合にのみ復旧する価値があり、すべてのアプリが今売上を失っているわけではありません。

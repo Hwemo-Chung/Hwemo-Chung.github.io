@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Rebuild the tool lists on /tools/index.html and the homepage from each tool's <h1> and meta description.
-Grouping and order come from tools/ORDER ("# 그룹" lines followed by slugs)."""
-import html, pathlib, re
+Grouping and order come from tools/ORDER ("# 그룹" lines followed by slugs).
+Also writes the CollectionPage + ItemList JSON-LD into the <head> of /tools/index.html."""
+import html, json, pathlib, re
 
 root = pathlib.Path(__file__).resolve().parent.parent
 esc = html.escape
@@ -44,6 +45,19 @@ sub(root / 'tools' / 'index.html', '\n'.join(
     f'<section class="group"><h2>{esc(g)}</h2><ul>\n' + '\n'.join(
         f'<li><a href="{s}/"><strong>{esc(info[s][0])}</strong><span>{esc(info[s][1])}</span></a></li>' for s in ss)
     + '\n</ul></section>' for g, ss in groups))
+
+BASE = 'https://hwemo-chung.github.io/tools/'
+page = root / 'tools' / 'index.html'
+text = page.read_text(encoding='utf-8')
+slugs = [s for _, ss in groups for s in ss]
+ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': re.search(r'<h1[^>]*>(.*?)</h1>', text)[1], 'url': BASE,
+      'description': html.unescape(re.search(r'<meta name="description" content="([^"]*)"', text)[1]), 'inLanguage': 'ko',
+      'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(slugs), 'itemListElement': [
+          {'@type': 'ListItem', 'position': i, 'name': info[s][0], 'url': f'{BASE}{s}/'} for i, s in enumerate(slugs, 1)]}}
+tag = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
+text = re.sub(r'<script type="application/ld\+json">.*?</script>\n', '', text, flags=re.S)
+page.write_text(text.replace('</head>', tag + '</head>', 1), encoding='utf-8')
+
 # llmstxt.org link list: "- [title](URL): description"
 sub(root / 'llms.txt', '\n'.join(
     f'- [{info[s][0]}](https://hwemo-chung.github.io/tools/{s}/): {info[s][1]}' for _, ss in groups for s in ss))
