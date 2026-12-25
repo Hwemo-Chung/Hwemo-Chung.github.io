@@ -5,6 +5,7 @@ const TF_URL = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.1/dis
 const MODEL = 'sohak-gg/clearcut-birefnet-lite-mobile'; // BiRefNet_lite (MIT, Peng Zheng et al.), low-memory ONNX export (80 MB)
 const MODEL_REV = '270ffa5d4778bb9e51a172d224bd8c86e73e1662';
 const MODEL_FILE = 'birefnet_lite_mobile';
+const COPY_HOST = new URL('/models/', import.meta.url).href; // our copy (repo Hwemo-Chung/models), used if the original is gone
 const SIDE = 1024; // the model only accepts 1024 x 1024; the mask is stretched back to the photo
 const GPU_BUFFER = 256 * 2 ** 20; // largest buffer the model binds on WebGPU
 
@@ -46,6 +47,11 @@ function loadModel(report) {
   modelP ??= (async () => {
     const T = await import(TF_URL);
     if (useGpu) useGpu = await gpuFits();
+    const original = `https://huggingface.co/${MODEL}/resolve/${MODEL_REV}/${MODEL_FILE}.onnx`;
+    if (!await fetch(original, { method: 'HEAD' }).then((r) => r.ok, () => false)) {
+      T.env.remoteHost = COPY_HOST;
+      T.env.remotePathTemplate = 'birefnet-lite-mobile/';
+    }
     const model = await T.AutoModel.from_pretrained(MODEL, {
       revision: MODEL_REV, subfolder: '', model_file_name: MODEL_FILE, config: { model_type: 'custom' },
       dtype: 'fp32', device: useGpu ? 'webgpu' : 'wasm', // fp32 = no file name suffix; the weights are stored as int8/fp16
