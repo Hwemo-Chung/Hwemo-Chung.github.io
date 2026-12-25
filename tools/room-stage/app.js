@@ -1,7 +1,6 @@
 import { $, fileInput, status, progress, download, baseName, loadImage, toBlob } from '../common/tool.js';
+import { removeBackground } from '../common/cutout.js';
 
-const BG_URL = 'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm';
-const BG_MODEL = 'isnet_quint8';
 const MAX_SIDE = 2560;
 const BUILTINS = [['item-wirechair.webp', '철제 의자'], ['item-basket.webp', '바구니'], ['item-stump.webp', '원목 스툴']];
 
@@ -9,24 +8,15 @@ const statusEl = $('#status'), prog = $('#prog'), cv = $('#room'), cx = cv.getCo
 const S = { file: null, bg: null, items: [], sel: null, format: 'image/jpeg', busy: 0 };
 
 // ---------- background removal ----------
-let bgLib = null;
-async function cutout(blob) {
-  bgLib ??= import(BG_URL).catch((e) => { bgLib = null; throw e; });
-  const { removeBackground } = await bgLib;
-  return removeBackground(blob, {
-    model: BG_MODEL,
-    output: { format: 'image/png' },
-    progress: (key, cur, total) => {
-      if (key.startsWith('fetch') && total) {
-        progress(prog, cur / total);
-        status(statusEl, `배경 지우기 모델 받는 중 ${Math.round((cur / total) * 100)}%`);
-      } else if (key.startsWith('compute')) {
-        progress(prog, null);
-        status(statusEl, '배경을 지우는 중입니다.');
-      }
-    },
-  });
-}
+const cutout = (blob) => removeBackground(blob, (cur, total) => {
+  if (cur != null) {
+    progress(prog, cur / total);
+    status(statusEl, `배경 지우기 모델 받는 중 ${Math.round((cur / total) * 100)}%`);
+  } else {
+    progress(prog, null);
+    status(statusEl, '배경을 지우는 중입니다.');
+  }
+});
 
 function hasTransparency(img) {
   const c = document.createElement('canvas');

@@ -1,7 +1,6 @@
 import { $, fileInput, status, progress, download, loadImage, toBlob } from '../common/tool.js';
+import { removeBackground } from '../common/cutout.js';
 
-const BG_URL = 'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm';
-const BG_MODEL = 'isnet_quint8';
 const W = 1080;
 const PALETTE = ['#F5F3EF', '#FFFFFF', '#E3E8E1', '#DCE4EE', '#F2DDD5', '#22262B', '#2C3E57'];
 const SANS = '"Pretendard Variable", Pretendard, sans-serif';
@@ -10,24 +9,15 @@ const cv = $('#card'), cx = cv.getContext('2d'), statusEl = $('#status'), prog =
 const S = { photo: null, cut: null, H: 1350, tpl: 'clean', bg: { clean: '#F5F3EF', color: '#E3E8E1', photo: '#FFFFFF' }, dx: 0, dy: 0 };
 
 // ---------- background removal ----------
-let bgLib = null;
-async function cutout(blob) {
-  bgLib ??= import(BG_URL).catch((e) => { bgLib = null; throw e; });
-  const { removeBackground } = await bgLib;
-  return removeBackground(blob, {
-    model: BG_MODEL,
-    output: { format: 'image/png' },
-    progress: (key, cur, total) => {
-      if (key.startsWith('fetch') && total) {
-        progress(prog, cur / total);
-        status(statusEl, `배경 지우기 모델 받는 중 ${Math.round((cur / total) * 100)}%`);
-      } else if (key.startsWith('compute')) {
-        progress(prog, null);
-        status(statusEl, '상품 배경을 지우는 중입니다.');
-      }
-    },
-  });
-}
+const cutout = (blob) => removeBackground(blob, (cur, total) => {
+  if (cur != null) {
+    progress(prog, cur / total);
+    status(statusEl, `배경 지우기 모델 받는 중 ${Math.round((cur / total) * 100)}%`);
+  } else {
+    progress(prog, null);
+    status(statusEl, '상품 배경을 지우는 중입니다.');
+  }
+});
 function trim(img) {
   const c = document.createElement('canvas');
   c.width = img.naturalWidth; c.height = img.naturalHeight;

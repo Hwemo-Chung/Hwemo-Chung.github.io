@@ -1,6 +1,6 @@
 import { $, fileInput, status, progress, download, bytes, baseName, loadImage, toBlob } from '../common/tool.js';
+import { removeBackground } from '../common/cutout.js';
 
-const LIB = 'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm';
 const state = { file: null, cut: null, box: null, bg: '#ffffff', size: 1000, format: 'image/jpeg', busy: false };
 const statusEl = $('#status');
 const barEl = $('#bar');
@@ -69,34 +69,19 @@ async function start(file) {
 async function cutout(file) {
   status(statusEl, '배경 인식 모델을 불러오는 중…');
   progress(barEl, 0);
-  let lib;
   try {
-    lib = await import(LIB);
-  } catch {
-    throw new Error('배경 제거 모듈을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요.');
-  }
-  const seen = {};
-  const opts = {
-    model: 'isnet_fp16',
-    output: { format: 'image/png' },
-    progress: (key, cur, total) => {
-      if (key.startsWith('fetch:')) {
-        seen[key] = [cur, total];
-        const [c, t] = Object.values(seen).reduce(([a, b], [x, y]) => [a + x, b + y], [0, 0]);
-        progress(barEl, c / t);
-        status(statusEl, `배경 인식 모델 받는 중 ${(c / 1048576).toFixed(0)} MB`);
-      } else if (key === 'compute:inference') {
+    return await removeBackground(file, (cur, total) => {
+      if (cur != null) {
+        progress(barEl, cur / total);
+        status(statusEl, `배경 인식 모델 받는 중 ${(cur / 1e6).toFixed(0)} MB`);
+      } else {
         progress(barEl, null);
         status(statusEl, '배경을 지우는 중…');
       }
-    },
-  };
-  const device = navigator.gpu ? 'gpu' : 'cpu';
-  try {
-    return await lib.removeBackground(file, { ...opts, device });
+    });
   } catch (e) {
-    if (device === 'cpu') throw e;
-    return lib.removeBackground(file, { ...opts, device: 'cpu' });
+    console.error(e);
+    throw new Error('배경을 지우지 못했습니다. 인터넷 연결을 확인하고 최신 Chrome, Edge, Safari에서 다시 해 보세요.');
   }
 }
 

@@ -1,8 +1,8 @@
 import { $, fileInput, status, progress, download, baseName, loadImage, toBlob } from '../common/tool.js';
+import { removeBackground } from '../common/cutout.js';
 
 const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.1.1';
 const FACE_MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
-const BG_LIB = 'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm';
 const DPI = 300;
 const PX_MM = DPI / 25.4;
 
@@ -167,29 +167,15 @@ async function removeBg() {
   status(statusEl, '배경 인식 모델을 불러오는 중…');
   progress(barEl, 0);
   try {
-    const lib = await import(BG_LIB);
-    const seen = {};
-    const opts = {
-      model: 'isnet_fp16',
-      output: { format: 'image/png' },
-      progress: (key, cur, total) => {
-        if (key.startsWith('fetch:')) {
-          seen[key] = [cur, total];
-          const [c, t] = Object.values(seen).reduce(([x, y], [p, q]) => [x + p, y + q], [0, 0]);
-          progress(barEl, c / t);
-          status(statusEl, `배경 인식 모델 받는 중 ${(c / 1048576).toFixed(0)} MB`);
-        } else if (key === 'compute:inference') {
-          progress(barEl, null);
-          status(statusEl, '배경을 지우는 중…');
-        }
-      },
-    };
-    const device = navigator.gpu ? 'gpu' : 'cpu';
-    let blob;
-    try { blob = await lib.removeBackground(file, { ...opts, device }); } catch (e) {
-      if (device === 'cpu') throw e;
-      blob = await lib.removeBackground(file, { ...opts, device: 'cpu' });
-    }
+    const blob = await removeBackground(file, (cur, total) => {
+      if (cur != null) {
+        progress(barEl, cur / total);
+        status(statusEl, `배경 인식 모델 받는 중 ${(cur / 1e6).toFixed(0)} MB`);
+      } else {
+        progress(barEl, null);
+        status(statusEl, '배경을 지우는 중…');
+      }
+    });
     if (file === state.file) state.cut = await createImageBitmap(blob);
     state.loading = false;
     if (file !== state.file && $('#white').checked) return removeBg();
