@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>사진 해상도 키우기 | 저해상도 이미지 2배·4배 업스케일 (ESRGAN)</title>
-<meta name="description" content="작은 사진이나 흐릿한 캡처를 ESRGAN 초해상도 모델로 2배 또는 4배 키워 PNG로 받습니다. 원본과 결과를 100% 크기로 나란히 비교합니다.">
+<title>사진 해상도 높이기 | 2배·4배 이미지 업스케일링 (ESRGAN)</title>
+<meta name="description" content="작은 사진의 해상도를 2배나 4배로 높여 PNG로 받습니다. 긴 변 1000px(2배), 800px(4배)까지 넣을 수 있고 원본과 100% 크기로 비교합니다.">
 <link rel="canonical" href="https://hwemo-chung.github.io/tools/image-upscale/">
 <link rel="stylesheet" href="../common/tool.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3498371918924514" crossorigin="anonymous"></script>
@@ -22,13 +22,13 @@
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lumos">
-<meta property="og:title" content="사진 해상도 키우기 | 저해상도 이미지 2배·4배 업스케일 (ESRGAN)">
-<meta property="og:description" content="작은 사진이나 흐릿한 캡처를 ESRGAN 초해상도 모델로 2배 또는 4배 키워 PNG로 받습니다. 원본과 결과를 100% 크기로 나란히 비교합니다.">
+<meta property="og:title" content="사진 해상도 높이기 | 2배·4배 이미지 업스케일링 (ESRGAN)">
+<meta property="og:description" content="작은 사진의 해상도를 2배나 4배로 높여 PNG로 받습니다. 긴 변 1000px(2배), 800px(4배)까지 넣을 수 있고 원본과 100% 크기로 비교합니다.">
 <meta property="og:url" content="https://hwemo-chung.github.io/tools/image-upscale/">
 <meta property="og:image" content="https://hwemo-chung.github.io/assets/og-tools.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "사진 해상도 키우기", "url": "https://hwemo-chung.github.io/tools/image-upscale/", "description": "작은 사진이나 흐릿한 캡처를 ESRGAN 초해상도 모델로 2배 또는 4배 키워 PNG로 받습니다. 원본과 결과를 100% 크기로 나란히 비교합니다.", "applicationCategory": "MultimediaApplication"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "사진 해상도 키우기", "url": "https://hwemo-chung.github.io/tools/image-upscale/", "description": "작은 사진의 해상도를 2배나 4배로 높여 PNG로 받습니다. 긴 변 1000px(2배), 800px(4배)까지 넣을 수 있고 원본과 100% 크기로 비교합니다.", "applicationCategory": "MultimediaApplication"}</script>
 </head>
 <body>
 <header class="bar">
@@ -95,6 +95,28 @@
       </div>
     </section>
   </div>
+  <section class="about-tool">
+    <h2>「키우기」가 눌리지 않을 때</h2>
+    <table class="data">
+      <thead><tr><th>배율</th><th>넣을 수 있는 긴 변</th><th>결과의 긴 변</th></tr></thead>
+      <tbody>
+        <tr><td>2배</td><td>1000px까지</td><td>2000px까지</td></tr>
+        <tr><td>4배(처음 값)</td><td>800px까지</td><td>3200px까지</td></tr>
+      </tbody>
+    </table>
+    <p>이보다 큰 사진은 안내 문구가 나오고 단추가 꺼집니다. 꼭 줄여서 넣어야 한다면 <a href="/tools/image-shrink/">이미지 용량 줄이기</a>에서 「긴 변 최대」를 800px이나 1000px로 맞추고 「PNG」로 받으세요. 다만 큰 사진을 줄였다가 다시 키우면 원본의 세부를 버리고 새로 그리게 됩니다. 원본이 이미 크면 그대로 쓰세요.</p>
+
+    <h2>결과를 100%로 확인하는 이유</h2>
+    <p>ESRGAN 초해상도 모델은 픽셀 수를 늘리면서 세부를 만들어 넣습니다. 그래서 글자나 얼굴이 원본과 다르게 그려질 수 있습니다. 초점이 나갔거나 흔들린 사진을 되돌리는 기능은 없습니다.</p>
+    <p>결과는 「100%」 크기로 열립니다. 아래 막대를 끌어 왼쪽의 원본을 늘린 모습과 비교하고, 전체를 볼 때는 「맞춤」을 누르세요.</p>
+
+    <h2>해상도를 낮추거나 dpi를 바꾸려면</h2>
+    <p>이 도구는 키우기만 합니다. 픽셀 수를 줄이는 일은 「이미지 용량 줄이기」에서 하세요. 인쇄용 dpi 값을 바꾸는 기능은 없습니다. 투명한 배경은 유지되지 않으므로 투명 PNG 로고에는 쓰지 마세요.</p>
+
+    <h2>처음 받는 모델과 처리 중 오류</h2>
+    <p>처음 「키우기」를 누르면 라이브러리와 모델(약 27MB)을 내려받습니다. 2배와 4배는 모델이 따로 있습니다. 사진은 조각으로 나눠 이 기기에서 계산하며 서버로 보내지 않습니다.</p>
+    <p>결과는 PNG이고 파일 이름 뒤에 -x2나 -x4가 붙습니다. 「처리 중 메모리가 부족했습니다」가 나오면 더 작은 사진을 넣거나 2배를 고르세요. HEIC 파일은 열지 못합니다.</p>
+  </section>
 </main>
 
 <footer class="foot">

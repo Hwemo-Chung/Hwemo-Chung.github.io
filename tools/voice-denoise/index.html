@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>음성 잡음 제거 | 녹음 배경 소음·험 노이즈 줄이기, WAV 받기</title>
+<title>녹음 잡음 제거 | 음성 노이즈·험 줄이고 WAV로 받기</title>
 <meta name="description" content="말소리 녹음에서 배경 소음을 RNNoise로 줄이고 저역 울림과 50/60Hz 험을 걸러 음량을 맞춘 WAV를 받습니다. 원본과 바꿔 들어 볼 수 있습니다.">
 <link rel="canonical" href="https://hwemo-chung.github.io/tools/voice-denoise/">
 <link rel="stylesheet" href="../common/tool.css">
@@ -20,7 +20,7 @@
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lumos">
-<meta property="og:title" content="음성 잡음 제거 | 녹음 배경 소음·험 노이즈 줄이기, WAV 받기">
+<meta property="og:title" content="녹음 잡음 제거 | 음성 노이즈·험 줄이고 WAV로 받기">
 <meta property="og:description" content="말소리 녹음에서 배경 소음을 RNNoise로 줄이고 저역 울림과 50/60Hz 험을 걸러 음량을 맞춘 WAV를 받습니다. 원본과 바꿔 들어 볼 수 있습니다.">
 <meta property="og:url" content="https://hwemo-chung.github.io/tools/voice-denoise/">
 <meta property="og:image" content="https://hwemo-chung.github.io/assets/og-tools.png">
@@ -99,6 +99,28 @@
       </div>
     </section>
   </div>
+  <section class="about-tool">
+    <h2>처음 값으로 듣고 하나씩 바꾸세요</h2>
+    <p>파일을 넣으면 강도 100%, 저역 자르기 80 Hz, 음량 -16 LUFS로 바로 처리합니다. 「원본」과 「정리본」을 번갈아 누르면 같은 위치에서 비교해 들을 수 있습니다.</p>
+    <table class="data">
+      <thead><tr><th>들리는 문제</th><th>바꿀 설정</th></tr></thead>
+      <tbody>
+        <tr><td>목소리가 끊기거나 답답함</td><td>「잡음 제거 강도」를 내려 원래 소리를 섞습니다.</td></tr>
+        <tr><td>낮게 깔리는 울림</td><td>「저역 자르기」를 올립니다. 최대 200 Hz이며 목소리가 얇아지면 다시 내립니다.</td></tr>
+        <tr><td>웅 하는 전기 소리</td><td>「전원 험 제거」에서 녹음한 곳의 전원 주파수인 60 Hz나 50 Hz를 고릅니다.</td></tr>
+        <tr><td>음량이 작거나 들쭉날쭉함</td><td>「음량 맞추기」에서 -19, -16, -14 LUFS 중 하나를 고릅니다.</td></tr>
+      </tbody>
+    </table>
+    <p>강도를 0%로 내려도 저역 자르기, 험 제거, 음량 맞추기는 적용됩니다. 순간적으로 큰 소리가 있거나 녹음이 아주 작으면 결과가 고른 LUFS보다 낮을 수 있습니다. 화면의 LUFS 숫자가 실제 결과입니다.</p>
+
+    <h2>지워지지 않는 소리</h2>
+    <p>쓰는 모델 RNNoise는 말소리 녹음의 배경 소음을 줄이는 용도입니다. 방 울림을 없애거나 여러 목소리 중 한 사람만 남기는 설정은 없습니다. 음악 녹음에 쓰면 악기 소리까지 줄 수 있습니다. 너무 크게 녹음되어 찢어진 소리도 복구하지 못합니다.</p>
+
+    <h2>핸드폰 녹음과 영상 속 소리 넣기</h2>
+    <p>WAV, MP3, M4A, OGG 녹음과 MP4 영상의 소리를 읽습니다. 결과는 48kHz 16비트 모노 WAV이고 이름 뒤에 「-정리」가 붙습니다. 영상 파일을 넣어도 소리만 받습니다. 「이 파일에서 소리를 읽지 못했습니다」가 나오면 WAV나 MP3로 바꿔 넣으세요.</p>
+    <p>파일 하나는 20분까지이므로 긴 녹음은 나눠 넣습니다. 다른 파일로 바꿨을 때는 「다 됐습니다」가 나온 뒤에 설정을 만지세요. 말 사이 빈 구간은 <a href="/tools/silence-cut/">무음 구간 자르기</a>에서 줄이고, 자막이 필요하면 <a href="/tools/subtitle-file/">자막 파일 만들기</a>로 이어 가세요.</p>
+    <p>녹음은 이 기기 안에서 처리하고 서버로 보내지 않습니다. 잡음 제거 모듈은 처음에 내려받습니다.</p>
+  </section>
 </main>
 
 <footer class="foot">

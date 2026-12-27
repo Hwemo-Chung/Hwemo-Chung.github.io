@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PDF Word 변환 | PDF를 DOCX 문서로 바꾸기 (제목·표·그림 유지, 스캔 OCR)</title>
+<title>PDF 워드 변환 | PDF를 Word(DOCX) 문서로 바꾸기 (스캔 OCR)</title>
 <meta name="description" content="PDF를 Word 문서(DOCX)로 바꿉니다. 제목, 문단, 굵은 글씨, 목록, 간단한 표, 그림을 살리고 스캔한 쪽은 글자 인식으로 읽습니다.">
 <link rel="canonical" href="https://hwemo-chung.github.io/tools/pdf-to-doc/">
 <link rel="stylesheet" href="../common/tool.css">
@@ -24,7 +24,7 @@
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lumos">
-<meta property="og:title" content="PDF Word 변환 | PDF를 DOCX 문서로 바꾸기 (제목·표·그림 유지, 스캔 OCR)">
+<meta property="og:title" content="PDF 워드 변환 | PDF를 Word(DOCX) 문서로 바꾸기 (스캔 OCR)">
 <meta property="og:description" content="PDF를 Word 문서(DOCX)로 바꿉니다. 제목, 문단, 굵은 글씨, 목록, 간단한 표, 그림을 살리고 스캔한 쪽은 글자 인식으로 읽습니다.">
 <meta property="og:url" content="https://hwemo-chung.github.io/tools/pdf-to-doc/">
 <meta property="og:image" content="https://hwemo-chung.github.io/assets/og-tools.png">
@@ -84,6 +84,32 @@
       <article id="preview" hidden></article>
     </section>
   </div>
+
+  <section class="about-tool">
+    <h2>스캔한 PDF는 넣기 전에 방식을 고르세요</h2>
+    <table class="data">
+      <thead><tr><th>스캔한 쪽</th><th>Word에 들어가는 것</th></tr></thead>
+      <tbody>
+        <tr><td>글자로 읽기(처음 값)</td><td>한국어와 영어를 인식해 문단으로 넣습니다. 그 쪽의 표 모양, 그림, 굵은 글씨는 남지 않습니다.</td></tr>
+        <tr><td>그림으로 넣기</td><td>쪽 전체가 그림 한 장이 됩니다. 글자는 고칠 수 없습니다.</td></tr>
+      </tbody>
+    </table>
+    <p>선택되는 글자가 10자 미만이고, 큰 그림이 덮고 있거나 그림이 하나도 없는 쪽을 스캔으로 봅니다. 스캔본이라도 도장 글자나 쪽 번호가 10자 이상 선택되면 글자 인식을 하지 않습니다. 방식을 바꾸려면 「비우기」를 누르고 다시 넣으세요.</p>
+
+    <h2>Word에서 편집하기 전에 알아 둘 것</h2>
+    <ul>
+      <li>본문보다 큰 글씨와 짧은 굵은 줄은 제목이 됩니다. 글머리표, 번호, 굵은 글씨, 기울임도 살립니다.</li>
+      <li>표는 선을 보지 않고 칸 사이의 간격으로 찾습니다. 칸이 붙어 있거나 긴 문장이 든 표는 문단으로 풀릴 수 있습니다.</li>
+      <li>PDF에 이미지로 들어 있는 그림만 옮깁니다. 선과 도형으로 그린 차트는 빠집니다.</li>
+      <li>글꼴은 Calibri와 맑은 고딕으로 바뀝니다. 글자색, 쪽 나눔, 글자 위치는 옮기지 않습니다.</li>
+      <li>2단 편집은 왼쪽 단, 오른쪽 단 순서의 한 단이 됩니다. 쪽 번호는 빼고, 반복되는 머리글은 한 번만 넣습니다.</li>
+    </ul>
+    <p>원본과 똑같은 모양이 필요하면 PDF를 그대로 보내세요.</p>
+
+    <h2>쪽수, 비밀번호, 파일이 가는 곳</h2>
+    <p>한 번에 PDF 한 개, 200쪽까지 바꿉니다. 비밀번호가 있는 PDF는 「PDF 비밀번호」 칸이 나타나면 입력하세요. 「DOCX로 받기」를 누르면 원본과 같은 이름의 DOCX를 받습니다.</p>
+    <p>PDF와 비밀번호는 이 브라우저에서 처리하고 서버로 보내지 않습니다. PDF를 읽고 DOCX를 만드는 프로그램은 jsDelivr에서 내려받습니다. 스캔한 쪽을 글자로 읽을 때는 처음 한 번 약 6MB를 받습니다. 은행 거래내역에서 표만 필요하면 <a href="/tools/statement-sheet/">통장 거래내역 엑셀로 옮기기</a>를 쓰세요.</p>
+  </section>
 </main>
 
 <footer class="foot">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>오디오 파형 영상 만들기 | 음성·음악을 MP4 오디오그램으로 (9:16·1:1·16:9)</title>
+<title>음악 파형 영상 만들기 | 음성·음악을 MP4로 (9:16·1:1·16:9)</title>
 <meta name="description" content="음성이나 음악 파일을 올리면 소리에 맞춰 움직이는 파형 영상을 MP4로 만듭니다. 제목, 커버 이미지, 배경색을 넣고 릴스·쇼츠·유튜브 비율로 받습니다.">
 <link rel="canonical" href="https://hwemo-chung.github.io/tools/waveform-video/">
 <link rel="stylesheet" href="../common/tool.css">
@@ -19,7 +19,7 @@
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lumos">
-<meta property="og:title" content="오디오 파형 영상 만들기 | 음성·음악을 MP4 오디오그램으로 (9:16·1:1·16:9)">
+<meta property="og:title" content="음악 파형 영상 만들기 | 음성·음악을 MP4로 (9:16·1:1·16:9)">
 <meta property="og:description" content="음성이나 음악 파일을 올리면 소리에 맞춰 움직이는 파형 영상을 MP4로 만듭니다. 제목, 커버 이미지, 배경색을 넣고 릴스·쇼츠·유튜브 비율로 받습니다.">
 <meta property="og:url" content="https://hwemo-chung.github.io/tools/waveform-video/">
 <meta property="og:image" content="https://hwemo-chung.github.io/assets/og-tools.png">
@@ -90,6 +90,32 @@
       </div>
     </section>
   </div>
+  <section class="about-tool">
+    <h2>올릴 곳에 맞춰 비율부터 고르세요</h2>
+    <table class="data">
+      <thead><tr><th>비율</th><th>받는 크기</th><th>커버를 넣었을 때</th></tr></thead>
+      <tbody>
+        <tr><td>9:16</td><td>1080×1920</td><td>커버, 제목, 파형을 위에서 아래로 놓습니다.</td></tr>
+        <tr><td>1:1</td><td>1080×1080</td><td>아래쪽 진행 막대와 시간이 화면 밖으로 밀립니다. 제목까지 넣으면 파형도 밀리므로 커버를 빼세요.</td></tr>
+        <tr><td>16:9</td><td>1920×1080</td><td>왼쪽에 커버, 오른쪽에 제목과 파형을 놓습니다.</td></tr>
+      </tbody>
+    </table>
+    <p>제목은 80자까지 입력하고 화면에는 세 줄까지 나옵니다. 줄은 띄어쓰기에서 바꾸므로 띄어쓰기 없는 긴 제목은 화면 밖으로 나갑니다. 16:9에 커버를 넣으면 긴 제목의 오른쪽이 잘릴 수 있으니 미리 보기를 확인하세요. 커버 이미지는 가운데를 정사각형으로 잘라 씁니다.</p>
+
+    <h2>파형이 움직이는 방식</h2>
+    <p>60 Hz부터 12 kHz까지를 48개 대역으로 나눈 막대가 소리에 따라 움직입니다. 대역마다 높이를 따로 맞추므로 막대끼리 음량을 비교할 수는 없습니다. 녹음 전체를 시간 순서로 그린 파형 이미지나 GIF는 만들지 않습니다. 그런 그림 한 장이 필요하면 오디오 편집 프로그램의 파형 화면을 캡처하세요.</p>
+
+    <h2>넣는 오디오와 받는 MP4</h2>
+    <p>MP3, WAV, M4A, OGG를 15분까지 받습니다. 영상 파일은 넣지 못합니다. 영상은 30fps이고 H.264와 AAC를 먼저 씁니다. 브라우저가 만들지 못하면 VP9, AV1이나 Opus를 씁니다. 완료 안내에 쓴 코덱이 나오니 올릴 곳에서 H.264를 요구하면 확인하세요.</p>
+    <p>녹음에 잡음이 있으면 <a href="/tools/voice-denoise/">음성 잡음 제거</a>를 먼저 하세요. 말에 자막을 붙이려면 받은 MP4를 <a href="/tools/burned-captions/">영상에 자막 입히기</a>에 넣습니다.</p>
+
+    <h2>영상 만들기가 안 되거나 중간에 모양이 바뀔 때</h2>
+    <ul>
+      <li>「영상 인코딩을 지원하지 않습니다」가 나오면 최신 Chrome이나 Edge에서 여세요.</li>
+      <li>만드는 동안 제목, 색, 커버를 바꾸면 그 뒤 화면부터 바뀐 값이 들어갑니다. 끝날 때까지 그대로 두세요.</li>
+    </ul>
+    <p>오디오와 이미지는 이 기기 안에서 처리하고 서버로 보내지 않습니다. 영상을 만들 때 영상 처리 프로그램을 내려받습니다.</p>
+  </section>
 </main>
 
 <footer class="foot">

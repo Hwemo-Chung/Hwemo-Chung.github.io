@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>웹페이지 전체 캡처 | URL로 긴 스크린샷 PNG 받기 (PC·모바일 화면)</title>
+<title>웹페이지 전체 캡처 | URL로 스크롤 캡쳐 PNG 받기 (PC·모바일)</title>
 <meta name="description" content="웹페이지 주소를 넣으면 페이지 맨 아래까지 한 장으로 캡처해 PNG로 받습니다. PC, 태블릿, 모바일 화면 크기를 고를 수 있습니다.">
 <link rel="canonical" href="https://hwemo-chung.github.io/tools/page-shot/">
 <link rel="stylesheet" href="../common/tool.css">
@@ -17,7 +17,7 @@
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lumos">
-<meta property="og:title" content="웹페이지 전체 캡처 | URL로 긴 스크린샷 PNG 받기 (PC·모바일 화면)">
+<meta property="og:title" content="웹페이지 전체 캡처 | URL로 스크롤 캡쳐 PNG 받기 (PC·모바일)">
 <meta property="og:description" content="웹페이지 주소를 넣으면 페이지 맨 아래까지 한 장으로 캡처해 PNG로 받습니다. PC, 태블릿, 모바일 화면 크기를 고를 수 있습니다.">
 <meta property="og:url" content="https://hwemo-chung.github.io/tools/page-shot/">
 <meta property="og:image" content="https://hwemo-chung.github.io/assets/og-tools.png">
@@ -79,6 +79,30 @@
       </div>
     </section>
   </div>
+
+  <section class="about-tool">
+    <h2>로그인해야 보이는 화면은 찍히지 않습니다</h2>
+    <p>페이지는 Microlink의 캡처 서버가 엽니다. 내 브라우저의 로그인 정보는 넘어가지 않아서 메일함, 주문 내역, 관리자 화면을 내가 보는 모습 그대로 찍을 수 없습니다. 내 컴퓨터나 사내망에서만 열리는 주소도 안 됩니다.</p>
+    <p>로그인한 화면은 Chrome 개발자 도구의 <a href="https://developer.chrome.com/docs/devtools/device-mode" target="_blank" rel="noopener">기기 모드</a>에 있는 Capture a full size screenshot 메뉴로 저장하세요.</p>
+
+    <h2>주소는 Microlink로 보내집니다</h2>
+    <p>「찍기」를 누르면 페이지 주소, 기기 이름, 범위가 api.microlink.io로 갑니다. 서버가 만든 PNG를 브라우저가 다시 받아 옵니다. 주소는 물음표 뒤의 값까지 전부 전달됩니다. 비밀번호 재설정 링크나 초대 링크처럼 주소만 알면 열리는 비공개 링크는 넣지 마세요.</p>
+
+    <h2>화면과 범위 고르기</h2>
+    <table class="data">
+      <thead><tr><th>화면</th><th>서버에 요청하는 기기</th><th>파일 이름 끝</th></tr></thead>
+      <tbody>
+        <tr><td>PC</td><td>Macbook Pro 13</td><td>-macbook.png</td></tr>
+        <tr><td>태블릿</td><td>iPad</td><td>-ipad.png</td></tr>
+        <tr><td>모바일</td><td>iPhone 15</td><td>-iphone.png</td></tr>
+      </tbody>
+    </table>
+    <p>「페이지 전체」는 맨 아래까지의 긴 화면을 한 장으로 요청하고, 「첫 화면만」은 처음 보이는 부분만 찍습니다. 스크롤 캡쳐 가운데 이 도구가 하는 것은 웹페이지 캡처입니다. 휴대폰에 띄운 앱 화면은 주소가 없어서 찍을 수 없으니 휴대폰의 캡처 기능을 쓰세요. 「모바일」은 휴대폰 크기로 연 웹페이지를 찍습니다.</p>
+
+    <h2>찍기에 실패하는 경우</h2>
+    <p>주소에 점이 없으면 「주소를 확인하세요」가 나옵니다. https://는 빼고 적어도 됩니다. 서버가 페이지를 열지 못하거나 페이지가 너무 늦게 열려도 실패합니다. 무료 캡처에는 하루 횟수 제한이 있고, 다 쓰면 안내 문구가 나옵니다.</p>
+    <p>받은 PNG에 창 테두리와 배경을 두르려면 <a href="/tools/shot-frame/">스크린샷 꾸미기</a>를, 「첫 화면만」으로 받은 그림을 노트북 화면에 넣으려면 <a href="/tools/device-mockup/">기기 목업 만들기</a>를 쓰세요.</p>
+  </section>
 </main>
 
 <footer class="foot">

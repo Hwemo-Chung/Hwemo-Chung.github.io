@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>빈 방에 가구 놓아 보기 | 방 사진 가상 스테이징</title>
-<meta name="description" content="빈 방 사진에 가구 사진을 올리면 배경을 지워 방 안에 놓습니다. 위치, 크기, 회전, 순서를 바꾸고 그림자를 넣어 PNG나 JPG로 받습니다.">
+<title>방 사진에 가구 배치해 보기 | 방 꾸미기 시뮬레이션</title>
+<meta name="description" content="방 사진에 가구 사진을 올려 배치를 미리 봅니다. 끌어서 위치, 크기, 회전, 순서를 맞추고 그림자를 넣어 JPG나 PNG로 받습니다.">
 <link rel="canonical" href="https://hwemo-chung.github.io/tools/room-stage/">
 <link rel="stylesheet" href="../common/tool.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3498371918924514" crossorigin="anonymous"></script>
@@ -22,13 +22,13 @@
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lumos">
-<meta property="og:title" content="빈 방에 가구 놓아 보기 | 방 사진 가상 스테이징">
-<meta property="og:description" content="빈 방 사진에 가구 사진을 올리면 배경을 지워 방 안에 놓습니다. 위치, 크기, 회전, 순서를 바꾸고 그림자를 넣어 PNG나 JPG로 받습니다.">
+<meta property="og:title" content="방 사진에 가구 배치해 보기 | 방 꾸미기 시뮬레이션">
+<meta property="og:description" content="방 사진에 가구 사진을 올려 배치를 미리 봅니다. 끌어서 위치, 크기, 회전, 순서를 맞추고 그림자를 넣어 JPG나 PNG로 받습니다.">
 <meta property="og:url" content="https://hwemo-chung.github.io/tools/room-stage/">
 <meta property="og:image" content="https://hwemo-chung.github.io/assets/og-tools.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "빈 방에 가구 놓아 보기", "url": "https://hwemo-chung.github.io/tools/room-stage/", "description": "빈 방 사진에 가구 사진을 올리면 배경을 지워 방 안에 놓습니다. 위치, 크기, 회전, 순서를 바꾸고 그림자를 넣어 PNG나 JPG로 받습니다.", "applicationCategory": "MultimediaApplication"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "빈 방에 가구 놓아 보기", "url": "https://hwemo-chung.github.io/tools/room-stage/", "description": "방 사진에 가구 사진을 올려 배치를 미리 봅니다. 끌어서 위치, 크기, 회전, 순서를 맞추고 그림자를 넣어 JPG나 PNG로 받습니다.", "applicationCategory": "MultimediaApplication"}</script>
 </head>
 <body>
 <header class="bar">
@@ -103,6 +103,32 @@
       <canvas id="room" hidden></canvas>
     </section>
   </div>
+
+  <section class="about-tool">
+    <h2>치수로 가구가 들어갈지 확인할 수 있나요</h2>
+    <p>확인할 수 없습니다. 이 도구에는 cm 입력, 평면도, 3D 보기가 없습니다. 방 사진 위에 가구 사진을 얹어 색과 분위기를 보는 용도입니다. 들어갈 자리를 따지려면 방과 가구를 자로 재서 모눈종이에 같은 비율로 그려 보세요.</p>
+
+    <h2>방 사진에 가구를 놓는 순서</h2>
+    <ol>
+      <li>방 사진을 먼저 올립니다. 그 전에는 「가구 사진 올리기」가 눌리지 않습니다.</li>
+      <li>기본 가구(철제 의자, 바구니, 원목 스툴)를 누르거나 가진 가구 사진을 올립니다. 여러 장을 한 번에 고를 수 있습니다.</li>
+      <li>끌어서 옮기고 「크기」(20~300%)와 「회전」(-45~45°)을 맞춥니다. 화살표 키로 조금씩 옮길 수도 있습니다.</li>
+      <li>겹친 가구는 「앞으로」, 「뒤로」로 순서를 바꿉니다.</li>
+    </ol>
+    <p>가구를 빼려면 골라서 「지우기」를 누릅니다. 「방 사진 바꾸기」로 방을 바꿔도 놓아 둔 가구는 남으므로 같은 배치를 다른 방에 대 볼 수 있습니다.</p>
+    <p>크기는 사진 속 문이나 창처럼 실제 높이를 아는 것과 비교해서 잡으세요. 거리에 따라 자동으로 작아지지 않습니다.</p>
+
+    <h2>가구가 어색해 보이는 이유</h2>
+    <ul>
+      <li>가구 사진의 원근은 바뀌지 않습니다. 방 사진과 비슷한 높이, 비슷한 방향에서 찍은 사진을 고르고 방향이 반대면 「좌우 뒤집기」를 누르세요.</li>
+      <li>그림자는 가구 밑에 생깁니다. 벽에 거는 액자나 선반은 「그림자」를 0으로 내리세요.</li>
+      <li>배경이 복잡한 가구 사진은 일부가 지워지거나 주변 물건이 남을 수 있습니다. 가구가 크게 나온 사진을 쓰세요.</li>
+    </ul>
+
+    <h2>받는 파일과 처리하는 곳</h2>
+    <p>받는 파일은 방 사진 크기의 JPG나 PNG이고 긴 변은 2560px까지입니다. 사진은 서버로 보내지 않습니다. 배경이 있는 가구 사진을 올리면 처음 한 번 배경 지우기 모델(파일 약 80MB)과 실행 프로그램을 받습니다. 기본 가구와 투명 PNG에는 모델이 필요 없습니다.</p>
+    <p>벽 색까지 바꿔 보려면 <a href="/tools/wall-color/">벽 색 바꾸기</a>에서 먼저 칠한 사진을 받아 방 사진으로 넣으세요.</p>
+  </section>
 </main>
 
 <footer class="foot">

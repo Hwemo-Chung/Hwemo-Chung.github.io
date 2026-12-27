@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>로고 SVG 변환 | PNG·JPG 로고를 벡터 SVG로</title>
-<meta name="description" content="PNG나 JPG 로고를 올리면 색을 줄여 곡선으로 다시 그린 SVG 파일로 바꿉니다. 원본과 결과를 같은 배율로 확대해 비교합니다.">
+<title>PNG SVG 변환 | 로고를 벡터로 바꾸기 (JPG 지원)</title>
+<meta name="description" content="PNG나 JPG 로고의 색을 줄이고 곡선으로 다시 그려 SVG 파일로 바꿉니다. 원본과 결과를 같은 배율로 확대해 비교합니다.">
 <link rel="canonical" href="https://hwemo-chung.github.io/tools/logo-svg/">
 <link rel="stylesheet" href="../common/tool.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3498371918924514" crossorigin="anonymous"></script>
@@ -23,13 +23,13 @@
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lumos">
-<meta property="og:title" content="로고 SVG 변환 | PNG·JPG 로고를 벡터 SVG로">
-<meta property="og:description" content="PNG나 JPG 로고를 올리면 색을 줄여 곡선으로 다시 그린 SVG 파일로 바꿉니다. 원본과 결과를 같은 배율로 확대해 비교합니다.">
+<meta property="og:title" content="PNG SVG 변환 | 로고를 벡터로 바꾸기 (JPG 지원)">
+<meta property="og:description" content="PNG나 JPG 로고의 색을 줄이고 곡선으로 다시 그려 SVG 파일로 바꿉니다. 원본과 결과를 같은 배율로 확대해 비교합니다.">
 <meta property="og:url" content="https://hwemo-chung.github.io/tools/logo-svg/">
 <meta property="og:image" content="https://hwemo-chung.github.io/assets/og-tools.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "로고 SVG 변환", "url": "https://hwemo-chung.github.io/tools/logo-svg/", "description": "PNG나 JPG 로고를 올리면 색을 줄여 곡선으로 다시 그린 SVG 파일로 바꿉니다. 원본과 결과를 같은 배율로 확대해 비교합니다.", "applicationCategory": "MultimediaApplication"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "로고 SVG 변환", "url": "https://hwemo-chung.github.io/tools/logo-svg/", "description": "PNG나 JPG 로고의 색을 줄이고 곡선으로 다시 그려 SVG 파일로 바꿉니다. 원본과 결과를 같은 배율로 확대해 비교합니다.", "applicationCategory": "MultimediaApplication"}</script>
 </head>
 <body>
 <header class="bar">
@@ -95,6 +95,29 @@
       </div>
     </section>
   </div>
+  <section class="about-tool">
+    <h2>색 수와 디테일을 맞추는 순서</h2>
+    <ol>
+      <li><strong>최대 색 수.</strong> 2에서 16까지이고 처음 값은 4입니다. 불투명한 바탕색도 한 색으로 셉니다. 비슷한 중간색은 합치므로 「쓰인 색」은 더 적을 수 있습니다.</li>
+      <li><strong>디테일.</strong> 처음 값은 「보통」입니다. 작은 점이나 가는 획이 사라지면 「세밀」을, 테두리가 울퉁불퉁하면 「단순」을 고릅니다.</li>
+      <li><strong>바탕색 지우기.</strong> 처음부터 켜져 있습니다. 이미지 가장자리의 60% 넘게를 한 색이 차지할 때 그 바탕을 지웁니다. 「O」 안쪽처럼 가장자리에 닿지 않는 같은 색은 남습니다.</li>
+    </ol>
+
+    <h2>테두리가 깨져 보일 때</h2>
+    <p>원본이 작거나 JPG 압축 자국이 있으면 그 모양까지 따라 그립니다. 구할 수 있는 가장 큰 파일을 넣으세요. 긴 변을 800px에서 1200px 사이로 맞춰 따라 그리므로, 큰 원본의 아주 가는 선은 흐려질 수 있습니다. 「4배」나 「8배」로 원본과 SVG를 비교하세요.</p>
+    <p>바탕이 불투명한 로고에 작은 먼지가 있으면 <a href="/tools/brush-erase/">붓으로 잡티 지우기</a>로 먼저 지우세요. 먼지도 도형으로 남을 수 있습니다.</p>
+
+    <h2>벡터로 바꾸기 어려운 그림</h2>
+    <ul>
+      <li>사진, 그라데이션, 그림자는 경계가 있는 색 띠로 바뀝니다.</li>
+      <li>반투명한 부분은 완전히 투명하거나 불투명하게 나뉩니다.</li>
+      <li>글자는 글꼴 정보가 없는 도형이 됩니다. 문구를 고치려면 원래 글꼴로 다시 입력해야 합니다.</li>
+    </ul>
+
+    <h2>받는 파일</h2>
+    <p>원래 파일 이름의 SVG 하나를 받습니다. SVG의 가로세로 값은 원본 픽셀과 같습니다. AI, EPS, PDF 파일은 만들지 않습니다. 필요하면 SVG를 여는 디자인 프로그램에서 다시 저장하세요.</p>
+    <p>이미지는 서버로 보내지 않고, 곡선으로 바꾸는 라이브러리만 내려받습니다. 「변환 모듈을 불러오지 못했습니다」가 나오면 인터넷 연결을 확인한 뒤 페이지를 새로 고치세요.</p>
+  </section>
 </main>
 
 <footer class="foot">

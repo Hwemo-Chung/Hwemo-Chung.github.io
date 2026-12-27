@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>영상 배경 바꾸기 | 사람 영상 배경 지우기·흐리게·색 바꾸기 MP4</title>
-<meta name="description" content="사람이 나오는 영상에서 배경만 골라 단색이나 사진으로 바꾸거나 흐리게 합니다. 소리까지 담긴 MP4로 받습니다.">
+<title>영상 배경 제거·바꾸기 | 단색·사진·흐림으로 MP4 저장</title>
+<meta name="description" content="사람이 나오는 영상의 배경을 지우고 단색이나 사진으로 바꾸거나 흐리게 합니다. 소리까지 담긴 MP4로 받습니다.">
 <link rel="canonical" href="https://hwemo-chung.github.io/tools/video-cutout/">
 <link rel="stylesheet" href="../common/tool.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3498371918924514" crossorigin="anonymous"></script>
@@ -20,13 +20,13 @@
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lumos">
-<meta property="og:title" content="영상 배경 바꾸기 | 사람 영상 배경 지우기·흐리게·색 바꾸기 MP4">
-<meta property="og:description" content="사람이 나오는 영상에서 배경만 골라 단색이나 사진으로 바꾸거나 흐리게 합니다. 소리까지 담긴 MP4로 받습니다.">
+<meta property="og:title" content="영상 배경 제거·바꾸기 | 단색·사진·흐림으로 MP4 저장">
+<meta property="og:description" content="사람이 나오는 영상의 배경을 지우고 단색이나 사진으로 바꾸거나 흐리게 합니다. 소리까지 담긴 MP4로 받습니다.">
 <meta property="og:url" content="https://hwemo-chung.github.io/tools/video-cutout/">
 <meta property="og:image" content="https://hwemo-chung.github.io/assets/og-tools.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "영상 배경 바꾸기", "url": "https://hwemo-chung.github.io/tools/video-cutout/", "description": "사람이 나오는 영상에서 배경만 골라 단색이나 사진으로 바꾸거나 흐리게 합니다. 소리까지 담긴 MP4로 받습니다.", "applicationCategory": "MultimediaApplication"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "영상 배경 바꾸기", "url": "https://hwemo-chung.github.io/tools/video-cutout/", "description": "사람이 나오는 영상의 배경을 지우고 단색이나 사진으로 바꾸거나 흐리게 합니다. 소리까지 담긴 MP4로 받습니다.", "applicationCategory": "MultimediaApplication"}</script>
 </head>
 <body>
 <header class="bar">
@@ -93,6 +93,29 @@
       </div>
     </section>
   </div>
+  <section class="about-tool">
+    <h2>투명 배경 대신 초록 배경으로 받기</h2>
+    <p>받는 MP4에는 투명한 부분을 담지 않습니다. 다른 영상 위에 겹치려면 「단색」을 고르고 처음 색인 초록을 그대로 둔 채 받으세요. 그다음 편집 프로그램의 크로마키로 초록을 지웁니다. 옷에 초록색이 있으면 함께 지워질 수 있으니 다른 색을 고르세요.</p>
+
+    <h2>배경과 가장자리 고르기</h2>
+    <table class="data">
+      <thead><tr><th>배경</th><th>결과</th><th>조절</th></tr></thead>
+      <tbody>
+        <tr><td>흐리게</td><td>원래 배경을 흐립니다.</td><td>「흐림 정도」 2부터 40까지, 처음 값 12</td></tr>
+        <tr><td>단색</td><td>고른 색으로 채웁니다.</td><td>「색」</td></tr>
+        <tr><td>사진</td><td>사진으로 화면을 채웁니다. 비율이 다르면 사진 가장자리가 잘립니다.</td><td>「사진 고르기」</td></tr>
+      </tbody>
+    </table>
+    <p>「가장자리」는 「부드럽게」, 「보통」, 「또렷하게」의 세 단계입니다. 사람 둘레에 원래 배경이 비치면 「또렷하게」, 윤곽이 딱딱해 보이면 「부드럽게」로 바꾼 뒤 재생해 확인하세요.</p>
+
+    <h2>머리카락이 뭉개지거나 물건이 지워질 때</h2>
+    <p>MediaPipe의 사람 분리 모델(selfie multiclass)을 씁니다. 사람을 남기는 모델이라 상품이나 동물은 배경과 함께 지워질 수 있습니다. 가로 256픽셀로 줄인 화면에서 사람을 찾으므로 잔머리나 손가락 사이처럼 가는 부분은 뭉개질 수 있습니다. 앞 장면의 결과를 조금 섞어 깜빡임을 줄이기 때문에 빠르게 움직이면 윤곽이 늦게 따라올 수 있습니다. 상품 사진 한 장이 필요하면 <a href="/tools/white-background/">상품 사진 흰 배경</a>을 쓰세요.</p>
+
+    <h2>받는 MP4의 크기와 긴 영상</h2>
+    <p>긴 변이 1920픽셀을 넘는 영상은 1920픽셀로 줄입니다. 화면의 미리 보기는 긴 변이 960픽셀이라 받은 파일과 선명도가 다를 수 있습니다. 소리는 AAC로 담고 파일 이름 뒤에 「-배경」이 붙습니다. 만드는 동안 배경 설정을 바꾸면 그 뒤 화면부터 바뀌니 끝까지 그대로 두세요.</p>
+    <p>모든 장면을 처리해 메모리에 모았다가 내려받으므로 긴 영상은 실패할 수 있습니다. 필요한 구간만 잘라 둔 파일을 넣으세요. 자막은 배경을 바꾼 뒤 <a href="/tools/burned-captions/">영상에 자막 입히기</a>에서 넣으면 배경 처리에 영향을 받지 않습니다.</p>
+    <p>영상과 배경 사진은 이 기기 안에서 처리하고 서버로 보내지 않습니다. 배경 분리 모델과 영상 처리 프로그램은 내려받습니다.</p>
+  </section>
 </main>
 
 <footer class="foot">

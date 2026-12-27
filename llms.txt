@@ -24,30 +24,30 @@ Lumos is the site of developer Hwemo Chung. It covers three things: fixing and m
 - [All tools](https://hwemo-chung.github.io/tools/)
 
 <!-- TOOLS:START -->
-- [이미지 용량 줄이기](https://hwemo-chung.github.io/tools/image-shrink/): 사진을 올리면 화질을 고르고 크기를 줄여 더 작은 JPG나 WebP로 받습니다. 여러 장을 한 번에 처리합니다.
-- [상품 사진 흰 배경](https://hwemo-chung.github.io/tools/white-background/): 상품 사진의 배경을 지우고 흰색, 투명, 원하는 색 바탕의 정사각형 이미지로 만듭니다. 쇼핑몰용 1000×1000 크기와 여백을 고르고 PNG나 JPG로 받습니다.
+- [이미지 용량 줄이기](https://hwemo-chung.github.io/tools/image-shrink/): 사진의 긴 변과 화질을 조절해 용량을 줄입니다. 줄어든 KB를 바로 확인하고 JPG, WebP, PNG로 여러 장을 한 번에 받습니다.
+- [상품 사진 흰 배경](https://hwemo-chung.github.io/tools/white-background/): 상품 사진의 배경을 지워 흰색으로 바꾸거나 누끼 딴 투명 PNG로 받습니다. 1000·1500·2000px 정사각형이나 상품 크기대로 저장합니다.
 - [증명사진 만들기](https://hwemo-chung.github.io/tools/id-photo/): 얼굴 사진을 올리면 여권(3.5×4.5cm, 머리 3.2~3.6cm), 증명, 반명함, 미국 비자 규격에 맞게 잘라 300dpi JPG와 4×6 인화용 사진으로 만듭니다.
-- [사진 해상도 키우기](https://hwemo-chung.github.io/tools/image-upscale/): 작은 사진이나 흐릿한 캡처를 ESRGAN 초해상도 모델로 2배 또는 4배 키워 PNG로 받습니다. 원본과 결과를 100% 크기로 나란히 비교합니다.
-- [붓으로 잡티 지우기](https://hwemo-chung.github.io/tools/brush-erase/): 사진의 잡티, 먼지, 전선, 작은 물체를 붓으로 문지르면 손을 뗄 때 주변 색으로 메웁니다. 되돌리기를 지원하고 결과를 바로 받습니다.
-- [사진 속 물체 지우기](https://hwemo-chung.github.io/tools/item-removal/): 사진에서 지우고 싶은 사람이나 물건을 붓으로 칠하면 LaMa 인페인팅 모델이 그 자리를 주변 배경으로 채웁니다. 되돌리기와 원본 비교를 지원합니다.
-- [흑백 사진 컬러로 바꾸기](https://hwemo-chung.github.io/tools/colorize-photo/): 흑백 사진이나 빛바랜 옛날 사진을 올리면 DDColor 모델이 색을 입혀 컬러 사진으로 바꿉니다. 원본과 나란히 비교하고 색 진하기를 조절해 받습니다.
-- [로고 SVG 변환](https://hwemo-chung.github.io/tools/logo-svg/): PNG나 JPG 로고를 올리면 색을 줄여 곡선으로 다시 그린 SVG 파일로 바꿉니다. 원본과 결과를 같은 배율로 확대해 비교합니다.
-- [벽 색 바꾸기](https://hwemo-chung.github.io/tools/wall-color/): 방 사진을 올리면 벽, 바닥, 천장을 자동으로 찾아 고른 페인트 색으로 바꿔 보여 줍니다. 그림자와 조명은 사진 그대로 남습니다.
+- [사진 해상도 키우기](https://hwemo-chung.github.io/tools/image-upscale/): 작은 사진의 해상도를 2배나 4배로 높여 PNG로 받습니다. 긴 변 1000px(2배), 800px(4배)까지 넣을 수 있고 원본과 100% 크기로 비교합니다.
+- [붓으로 잡티 지우기](https://hwemo-chung.github.io/tools/brush-erase/): 사진의 잡티, 얼룩, 먼지를 붓으로 문지르면 손을 뗄 때 둘레 색으로 메웁니다. 되돌리기를 지원하고 원본 크기로 받습니다.
+- [사진 속 물체 지우기](https://hwemo-chung.github.io/tools/item-removal/): 사진에서 지우고 싶은 사람이나 물건을 붓으로 칠하면 그 자리를 배경으로 채웁니다. 앱 설치 없이 브라우저에서 처리하고 원본과 비교합니다.
+- [흑백 사진 컬러로 바꾸기](https://hwemo-chung.github.io/tools/colorize-photo/): 흑백사진을 올리면 DDColor 모델이 색을 입힙니다. 경계 막대를 밀어 원본과 비교하고 색 진하기를 조절해 받습니다.
+- [로고 SVG 변환](https://hwemo-chung.github.io/tools/logo-svg/): PNG나 JPG 로고의 색을 줄이고 곡선으로 다시 그려 SVG 파일로 바꿉니다. 원본과 결과를 같은 배율로 확대해 비교합니다.
+- [벽 색 바꾸기](https://hwemo-chung.github.io/tools/wall-color/): 방 사진에서 벽, 바닥, 천장을 찾아 페인트 색을 바꿔 봅니다. 견본 12색이나 직접 고른 색을 넣고 JPG로 받습니다.
 - [낮 사진을 저녁 사진으로](https://hwemo-chung.github.io/tools/day-to-dusk/): 낮에 찍은 집 외관 사진을 올리면 하늘을 노을로 바꾸고 창에 불을 켠 저녁 사진으로 만듭니다. 강도와 창 불빛을 조절해 JPG로 받습니다.
-- [빈 방에 가구 놓아 보기](https://hwemo-chung.github.io/tools/room-stage/): 빈 방 사진에 가구 사진을 올리면 배경을 지워 방 안에 놓습니다. 위치, 크기, 회전, 순서를 바꾸고 그림자를 넣어 PNG나 JPG로 받습니다.
-- [제품 연출 사진 만들기](https://hwemo-chung.github.io/tools/lifestyle-scene/): 제품 사진의 배경을 지우고 책상, 테이블, 창틀 같은 배경 사진 위에 놓습니다. 위치와 크기, 그림자, 밝기와 색온도를 맞춰 PNG나 JPG로 받습니다.
-- [상품 홍보 카드 만들기](https://hwemo-chung.github.io/tools/promo-template/): 상품 사진과 이름, 가격, 할인율을 넣으면 1080×1350, 1080×1080, 1080×1920 SNS 홍보 이미지를 만듭니다. 상품 배경을 지우고 PNG로 받습니다.
-- [유튜브 썸네일 만들기](https://hwemo-chung.github.io/tools/thumb-card/): 사진을 올리고 제목을 쓰면 1280×720 유튜브 썸네일을 만듭니다. 글자 테두리와 강조 박스, 레이아웃과 색을 고르고 2MB 아래 JPG나 PNG로 받습니다.
+- [빈 방에 가구 놓아 보기](https://hwemo-chung.github.io/tools/room-stage/): 방 사진에 가구 사진을 올려 배치를 미리 봅니다. 끌어서 위치, 크기, 회전, 순서를 맞추고 그림자를 넣어 JPG나 PNG로 받습니다.
+- [제품 연출 사진 만들기](https://hwemo-chung.github.io/tools/lifestyle-scene/): 제품 사진의 배경을 지우고 테이블, 창틀, 책상 배경이나 직접 올린 사진 위에 놓습니다. 그림자와 밝기를 맞춰 JPG나 PNG로 받습니다.
+- [상품 홍보 카드 만들기](https://hwemo-chung.github.io/tools/promo-template/): 상품 사진과 이름, 가격을 넣어 인스타 피드, 정사각, 스토리 크기의 할인 이벤트 이미지를 만듭니다. 상품 배경을 지우고 PNG로 받습니다.
+- [유튜브 썸네일 만들기](https://hwemo-chung.github.io/tools/thumb-card/): 사진을 올리고 제목을 쓰면 1280×720 유튜브 썸네일을 만듭니다. 글자 테두리와 강조 박스, 레이아웃과 색을 고르고 JPG나 PNG로 받습니다.
 - [스크린샷 꾸미기](https://hwemo-chung.github.io/tools/shot-frame/): 스크린샷에 macOS 창이나 브라우저 주소창 테두리, 배경색, 여백, 둥근 모서리, 그림자를 넣고 16:9, 1:1, 4:5 비율의 2배 해상도 PNG로 받습니다.
 - [기기 목업 만들기](https://hwemo-chung.github.io/tools/device-mockup/): 앱이나 웹 스크린샷을 휴대폰, 태블릿, 노트북, 브라우저 창 프레임 안에 넣고 배경이 투명한 2배 해상도 PNG로 받습니다.
 - [무음 구간 자르기](https://hwemo-chung.github.io/tools/silence-cut/): 말하는 영상이나 녹음을 올리면 말 없는 구간을 찾아 잘라 낸 MP4나 WAV와 컷 목록 CSV를 받습니다. 기준 음량, 최소 길이, 여유 시간을 직접 정합니다.
 - [세로 영상으로 자르기](https://hwemo-chung.github.io/tools/vertical-clip/): 가로 영상을 9:16 세로 영상으로 자릅니다. 구간을 고르고 화면 위치를 직접 옮기거나 얼굴을 따라가게 한 뒤 소리까지 담긴 MP4로 받습니다.
-- [영상에 자막 입히기](https://hwemo-chung.github.io/tools/burned-captions/): 영상의 말을 받아 적거나 SRT 파일을 불러와 자막을 화면에 새깁니다. 글자 크기와 위치, 상자나 외곽선 스타일을 고른 뒤 소리까지 담긴 MP4로 받습니다.
-- [영상 배경 바꾸기](https://hwemo-chung.github.io/tools/video-cutout/): 사람이 나오는 영상에서 배경만 골라 단색이나 사진으로 바꾸거나 흐리게 합니다. 소리까지 담긴 MP4로 받습니다.
+- [영상에 자막 입히기](https://hwemo-chung.github.io/tools/burned-captions/): 영상의 말소리를 받아 적거나 SRT 파일을 불러와 자막을 화면에 새깁니다. 글자 크기와 위치, 스타일을 고른 뒤 MP4로 받습니다.
+- [영상 배경 바꾸기](https://hwemo-chung.github.io/tools/video-cutout/): 사람이 나오는 영상의 배경을 지우고 단색이나 사진으로 바꾸거나 흐리게 합니다. 소리까지 담긴 MP4로 받습니다.
 - [오디오 파형 영상](https://hwemo-chung.github.io/tools/waveform-video/): 음성이나 음악 파일을 올리면 소리에 맞춰 움직이는 파형 영상을 MP4로 만듭니다. 제목, 커버 이미지, 배경색을 넣고 릴스·쇼츠·유튜브 비율로 받습니다.
 - [보컬 분리](https://hwemo-chung.github.io/tools/vocal-split/): 노래 파일을 올리면 HTDemucs 모델로 보컬과 반주를 나눠 각각 WAV로 받습니다. 3~4분짜리 곡 전체를 처리합니다.
 - [음성 잡음 제거](https://hwemo-chung.github.io/tools/voice-denoise/): 말소리 녹음에서 배경 소음을 RNNoise로 줄이고 저역 울림과 50/60Hz 험을 걸러 음량을 맞춘 WAV를 받습니다. 원본과 바꿔 들어 볼 수 있습니다.
-- [자막 파일 만들기](https://hwemo-chung.github.io/tools/subtitle-file/): 영상이나 음성 파일의 말을 Whisper로 받아 적어 시간이 맞춰진 자막을 만듭니다. 한국어, 영어, 일본어를 지원하고 고친 뒤 SRT나 VTT로 받습니다.
+- [자막 파일 만들기](https://hwemo-chung.github.io/tools/subtitle-file/): 영상이나 음성의 말소리를 Whisper로 받아 적어 시간이 맞춰진 자막을 만듭니다. 한국어, 영어, 일본어를 지원하고 고친 뒤 SRT나 VTT로 받습니다.
 - [자막 번역](https://hwemo-chung.github.io/tools/subtitle-translate/): SRT나 VTT 자막 파일을 올리면 각 줄을 다른 언어로 번역하고 시간은 그대로 둔 새 자막 파일을 만듭니다. 한국어, 영어, 일본어, 중국어, 스페인어 등을 지원합니다.
 - [PDF를 Word 문서로 바꾸기](https://hwemo-chung.github.io/tools/pdf-to-doc/): PDF를 Word 문서(DOCX)로 바꿉니다. 제목, 문단, 굵은 글씨, 목록, 간단한 표, 그림을 살리고 스캔한 쪽은 글자 인식으로 읽습니다.
 - [통장 거래내역 엑셀로 옮기기](https://hwemo-chung.github.io/tools/statement-sheet/): 은행에서 받은 거래내역 PDF, CSV, 엑셀 파일에서 날짜, 내용, 출금, 입금, 잔액을 표로 뽑아 XLSX나 CSV로 받습니다. 비밀번호가 걸린 PDF도 열 수 있습니다.

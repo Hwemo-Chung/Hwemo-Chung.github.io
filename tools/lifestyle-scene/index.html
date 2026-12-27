@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>제품 연출 사진 만들기 | 제품 누끼 따서 배경 사진에 놓기</title>
-<meta name="description" content="제품 사진의 배경을 지우고 책상, 테이블, 창틀 같은 배경 사진 위에 놓습니다. 위치와 크기, 그림자, 밝기와 색온도를 맞춰 PNG나 JPG로 받습니다.">
+<title>제품 사진 배경 바꾸기 | 누끼 딴 제품으로 연출컷 만들기</title>
+<meta name="description" content="제품 사진의 배경을 지우고 테이블, 창틀, 책상 배경이나 직접 올린 사진 위에 놓습니다. 그림자와 밝기를 맞춰 JPG나 PNG로 받습니다.">
 <link rel="canonical" href="https://hwemo-chung.github.io/tools/lifestyle-scene/">
 <link rel="stylesheet" href="../common/tool.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3498371918924514" crossorigin="anonymous"></script>
@@ -22,13 +22,13 @@
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lumos">
-<meta property="og:title" content="제품 연출 사진 만들기 | 제품 누끼 따서 배경 사진에 놓기">
-<meta property="og:description" content="제품 사진의 배경을 지우고 책상, 테이블, 창틀 같은 배경 사진 위에 놓습니다. 위치와 크기, 그림자, 밝기와 색온도를 맞춰 PNG나 JPG로 받습니다.">
+<meta property="og:title" content="제품 사진 배경 바꾸기 | 누끼 딴 제품으로 연출컷 만들기">
+<meta property="og:description" content="제품 사진의 배경을 지우고 테이블, 창틀, 책상 배경이나 직접 올린 사진 위에 놓습니다. 그림자와 밝기를 맞춰 JPG나 PNG로 받습니다.">
 <meta property="og:url" content="https://hwemo-chung.github.io/tools/lifestyle-scene/">
 <meta property="og:image" content="https://hwemo-chung.github.io/assets/og-tools.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "제품 연출 사진 만들기", "url": "https://hwemo-chung.github.io/tools/lifestyle-scene/", "description": "제품 사진의 배경을 지우고 책상, 테이블, 창틀 같은 배경 사진 위에 놓습니다. 위치와 크기, 그림자, 밝기와 색온도를 맞춰 PNG나 JPG로 받습니다.", "applicationCategory": "MultimediaApplication"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "제품 연출 사진 만들기", "url": "https://hwemo-chung.github.io/tools/lifestyle-scene/", "description": "제품 사진의 배경을 지우고 테이블, 창틀, 책상 배경이나 직접 올린 사진 위에 놓습니다. 그림자와 밝기를 맞춰 JPG나 PNG로 받습니다.", "applicationCategory": "MultimediaApplication"}</script>
 </head>
 <body>
 <header class="bar">
@@ -101,6 +101,32 @@
       <canvas id="scene" hidden></canvas>
     </section>
   </div>
+
+  <section class="about-tool">
+    <h2>제품이 떠 보일 때 맞추는 순서</h2>
+    <ol>
+      <li><strong>자리.</strong> 제품을 끌어 밑면이 테이블이나 선반 위에 닿게 놓습니다.</li>
+      <li><strong>크기.</strong> 오른쪽 아래 네모를 끌거나 「크기」를 움직여 배경 속 물건과 비율을 맞춥니다.</li>
+      <li><strong>빛.</strong> 「배경에 맞추기」를 누르면 놓인 자리 주변을 보고 「밝기」와 「색온도」를 조정합니다. 모자라면 직접 더 옮기세요.</li>
+      <li><strong>그림자.</strong> 처음 값은 55입니다. 밝은 배경에서 밑이 진해 보이면 낮춥니다.</li>
+    </ol>
+
+    <h2>프롬프트로 만드는 AI 연출컷은 안 됩니다</h2>
+    <p>문장을 넣어 장면을 새로 그리는 기능은 없습니다. 올린 제품 사진의 배경을 지워 배경 사진 위에 얹습니다. 제품의 모양과 라벨 글자를 새로 그리지 않습니다.</p>
+    <p>배경은 원목 테이블, 둥근 테이블, 창틀, 책상 네 장이 들어 있습니다. 다른 장면이 필요하면 직접 찍은 사진을 「배경 사진 올리기」로 넣으세요. 받는 파일은 배경 사진의 크기를 따르며, 긴 변이 2560px을 넘으면 줄입니다. 형식은 JPG나 PNG입니다.</p>
+
+    <h2>합성이 어색해지는 사진</h2>
+    <ul>
+      <li>제품을 위에서 내려다보고 찍었는데 배경은 정면이면 어색합니다. 각도를 바꾸거나 회전하는 기능은 없으니 배경과 비슷한 높이에서 다시 찍으세요.</li>
+      <li>그림자는 제품 밑에만 생깁니다. 빛이 오는 방향은 정할 수 없습니다.</li>
+      <li>유리병처럼 비치는 제품은 원래 배경 색이 안쪽에 남을 수 있습니다.</li>
+      <li>제품은 한 번에 하나만 놓습니다. 여러 개를 놓으려면 <a href="/tools/room-stage/">빈 방에 가구 놓아 보기</a>의 방 사진 자리에 배경을 넣고 제품 사진을 올리세요.</li>
+    </ul>
+
+    <h2>모델 다운로드와 사진 처리</h2>
+    <p>배경이 남아 있는 제품 사진을 처음 넣으면 배경 지우기 모델(파일 약 80MB)과 실행 프로그램을 내려받습니다. 이미 투명하게 지운 PNG나 WebP는 이 과정을 건너뜁니다. 사진은 서버로 보내지 않습니다. WebGPU를 쓸 수 없으면 CPU로 지우며 더 오래 걸립니다.</p>
+    <p>받은 사진에 가격과 이름을 넣으려면 <a href="/tools/promo-template/">상품 홍보 카드 만들기</a>에 올려 「사진 위주」를 고르세요.</p>
+  </section>
 </main>
 
 <footer class="foot">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>스크린샷 꾸미기 | 창 테두리·배경·그림자 넣어 PNG로 저장</title>
+<title>스크린샷 꾸미기 | 배경 넣기·창 테두리·그림자 PNG</title>
 <meta name="description" content="스크린샷에 macOS 창이나 브라우저 주소창 테두리, 배경색, 여백, 둥근 모서리, 그림자를 넣고 16:9, 1:1, 4:5 비율의 2배 해상도 PNG로 받습니다.">
 <link rel="canonical" href="https://hwemo-chung.github.io/tools/shot-frame/">
 <link rel="stylesheet" href="../common/tool.css">
@@ -19,7 +19,7 @@
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lumos">
-<meta property="og:title" content="스크린샷 꾸미기 | 창 테두리·배경·그림자 넣어 PNG로 저장">
+<meta property="og:title" content="스크린샷 꾸미기 | 배경 넣기·창 테두리·그림자 PNG">
 <meta property="og:description" content="스크린샷에 macOS 창이나 브라우저 주소창 테두리, 배경색, 여백, 둥근 모서리, 그림자를 넣고 16:9, 1:1, 4:5 비율의 2배 해상도 PNG로 받습니다.">
 <meta property="og:url" content="https://hwemo-chung.github.io/tools/shot-frame/">
 <meta property="og:image" content="https://hwemo-chung.github.io/assets/og-tools.png">
@@ -104,6 +104,31 @@
       <div class="view" id="view" hidden><canvas id="preview"></canvas></div>
     </section>
   </div>
+
+  <section class="about-tool">
+    <h2>비율을 골라도 스크린샷은 잘리지 않습니다</h2>
+    <p>「16:9」, 「1:1」, 「4:5」를 고르면 모자란 쪽의 배경을 늘려 비율을 맞춥니다. 창은 가운데에 남습니다.</p>
+    <table class="data">
+      <thead><tr><th>조절</th><th>범위</th><th>처음 값</th></tr></thead>
+      <tbody>
+        <tr><td>여백</td><td>0~200px</td><td>64px</td></tr>
+        <tr><td>모서리</td><td>0~32px</td><td>10px</td></tr>
+        <tr><td>그림자</td><td>0~100</td><td>50</td></tr>
+      </tbody>
+    </table>
+    <p>「자유」 비율에서 여백을 0으로 두면 그림자가 보일 자리가 없습니다.</p>
+
+    <h2>받는 PNG의 픽셀 수</h2>
+    <p>가로 2000px 이상인 스크린샷은 고해상도 화면에서 찍은 것으로 보고 절반 크기로 배치한 뒤 2배로 저장합니다. 스크린샷 부분은 원래 픽셀 수가 됩니다. 2000px보다 좁으면 스크린샷이 2배로 커지지만 없던 세부가 생기지는 않습니다. 여백 숫자도 받는 파일에서는 2배입니다. 크기는 「PNG로 받기」 아래의 「받을 크기」에서 먼저 확인하세요.</p>
+
+    <h2>창 모양과 배경</h2>
+    <p>「macOS」는 점 세 개가 있는 제목 줄, 「브라우저」는 주소창을 붙입니다. 「없음」은 창 줄을 붙이지 않고 모서리, 그림자, 배경만 적용합니다. 「제목」은 80자까지 쓸 수 있고 자리보다 길면 말줄임표로 줄입니다. 배경은 회색 계열 다섯 가지와 직접 고른 색입니다. 그러데이션, 사진, 투명 배경은 없습니다.</p>
+    <p>스크린샷에 원래 있던 배경을 지우거나 이름을 가리는 기능은 없습니다. 개인정보는 다른 편집 프로그램에서 가린 뒤 넣으세요.</p>
+
+    <h2>기기 화면에 넣고 싶다면</h2>
+    <p>휴대폰, 태블릿, 노트북 틀이 필요하면 <a href="/tools/device-mockup/">기기 목업 만들기</a>를 쓰세요. 그쪽은 배경이 투명한 PNG를 만듭니다. 웹페이지를 긴 화면으로 먼저 받으려면 <a href="/tools/page-shot/">웹페이지 전체 캡처</a>가 있습니다.</p>
+    <p>PNG, JPG, WebP를 열 수 있고 복사한 화면은 붙여 넣으면 됩니다. 이미지는 이 브라우저에서 처리하고 서버로 보내지 않습니다.</p>
+  </section>
 </main>
 
 <footer class="foot">

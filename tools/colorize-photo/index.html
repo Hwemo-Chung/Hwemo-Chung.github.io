@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>흑백 사진 컬러로 바꾸기 | 옛날 사진 색 복원 (DDColor)</title>
-<meta name="description" content="흑백 사진이나 빛바랜 옛날 사진을 올리면 DDColor 모델이 색을 입혀 컬러 사진으로 바꿉니다. 원본과 나란히 비교하고 색 진하기를 조절해 받습니다.">
+<title>흑백사진 컬러로 바꾸기 | 옛날 사진에 색 입히기 (DDColor)</title>
+<meta name="description" content="흑백사진을 올리면 DDColor 모델이 색을 입힙니다. 경계 막대를 밀어 원본과 비교하고 색 진하기를 조절해 받습니다.">
 <link rel="canonical" href="https://hwemo-chung.github.io/tools/colorize-photo/">
 <link rel="stylesheet" href="../common/tool.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3498371918924514" crossorigin="anonymous"></script>
@@ -19,13 +19,13 @@
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lumos">
-<meta property="og:title" content="흑백 사진 컬러로 바꾸기 | 옛날 사진 색 복원 (DDColor)">
-<meta property="og:description" content="흑백 사진이나 빛바랜 옛날 사진을 올리면 DDColor 모델이 색을 입혀 컬러 사진으로 바꿉니다. 원본과 나란히 비교하고 색 진하기를 조절해 받습니다.">
+<meta property="og:title" content="흑백사진 컬러로 바꾸기 | 옛날 사진에 색 입히기 (DDColor)">
+<meta property="og:description" content="흑백사진을 올리면 DDColor 모델이 색을 입힙니다. 경계 막대를 밀어 원본과 비교하고 색 진하기를 조절해 받습니다.">
 <meta property="og:url" content="https://hwemo-chung.github.io/tools/colorize-photo/">
 <meta property="og:image" content="https://hwemo-chung.github.io/assets/og-tools.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "흑백 사진 컬러로 바꾸기", "url": "https://hwemo-chung.github.io/tools/colorize-photo/", "description": "흑백 사진이나 빛바랜 옛날 사진을 올리면 DDColor 모델이 색을 입혀 컬러 사진으로 바꿉니다. 원본과 나란히 비교하고 색 진하기를 조절해 받습니다.", "applicationCategory": "MultimediaApplication"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "흑백 사진 컬러로 바꾸기", "url": "https://hwemo-chung.github.io/tools/colorize-photo/", "description": "흑백사진을 올리면 DDColor 모델이 색을 입힙니다. 경계 막대를 밀어 원본과 비교하고 색 진하기를 조절해 받습니다.", "applicationCategory": "MultimediaApplication"}</script>
 </head>
 <body>
 <header class="bar">
@@ -80,6 +80,21 @@
       </div>
     </section>
   </div>
+  <section class="about-tool">
+    <h2>입혀지는 색은 모델의 추측입니다</h2>
+    <p>흑백 사진에는 색 정보가 없습니다. DDColor 모델이 모양과 밝기를 보고 색을 골라 넣습니다. 옷이나 간판의 원래 색을 알고 있어도 직접 지정하는 기능은 없습니다. 누렇게 바랜 컬러 사진을 넣으면 남아 있던 색은 버리고 밝기만 남긴 뒤 새로 칠합니다.</p>
+
+    <h2>「색 진하기」로 다듬기</h2>
+    <p>「색 입히기」가 끝나면 슬라이더가 켜집니다. 처음 값은 100%이고 0%에서 150%까지 움직입니다. 피부나 하늘이 과하게 물들면 낮추고, 색이 옅으면 올리세요. 0%는 흑백입니다. 값을 바꿀 때 모델을 다시 돌리지는 않습니다.</p>
+    <p>사진 아래 막대를 끌면 원본과 컬러의 경계가 움직입니다. 밝기는 원본 해상도를 그대로 쓰지만 색은 512×512로 계산해 늘립니다. 그래서 가는 부분이나 작은 얼굴 둘레에서는 색이 번질 수 있습니다.</p>
+
+    <h2>옛날 사진 복원 중에서 하지 못하는 것</h2>
+    <p>이 도구는 색만 입힙니다. 긁힘, 접힌 자국, 얼룩, 흐림, 낮은 대비는 그대로 남습니다. 작은 얼룩은 <a href="/tools/brush-erase/">붓으로 잡티 지우기</a>로 먼저 지우고, 크게 찢어진 곳은 <a href="/tools/item-removal/">사진 속 물체 지우기</a>로 채운 뒤 색을 입히세요. 작은 사진은 색을 입힌 다음 <a href="/tools/image-upscale/">사진 해상도 키우기</a>에 넣습니다. 그 도구는 2배는 긴 변 1000px, 4배는 800px까지 받습니다.</p>
+
+    <h2>처음 받는 모델과 받는 파일</h2>
+    <p>처음 「색 입히기」를 누르면 실행 라이브러리와 모델(약 130MB)을 내려받습니다. 모델은 브라우저 저장 공간에 두고 다시 씁니다. 계산은 CPU로 하며 사진은 서버로 보내지 않습니다.</p>
+    <p>JPG를 넣으면 JPG로, PNG나 WebP를 넣으면 PNG로 원본 크기 그대로 받습니다. 파일 이름 뒤에는 -color가 붙습니다. 「모델을 받지 못했습니다」가 나오면 인터넷 연결을 확인하고 다시 누르세요.</p>
+  </section>
 </main>
 
 <footer class="foot">

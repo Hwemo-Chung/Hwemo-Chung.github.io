@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>자막 파일 만들기 | 영상·음성 받아쓰기로 SRT·VTT 자막 생성</title>
-<meta name="description" content="영상이나 음성 파일의 말을 Whisper로 받아 적어 시간이 맞춰진 자막을 만듭니다. 한국어, 영어, 일본어를 지원하고 고친 뒤 SRT나 VTT로 받습니다.">
+<title>SRT 자막 만들기 | 영상·음성의 말소리를 자막 파일로</title>
+<meta name="description" content="영상이나 음성의 말소리를 Whisper로 받아 적어 시간이 맞춰진 자막을 만듭니다. 한국어, 영어, 일본어를 지원하고 고친 뒤 SRT나 VTT로 받습니다.">
 <link rel="canonical" href="https://hwemo-chung.github.io/tools/subtitle-file/">
 <link rel="stylesheet" href="../common/tool.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3498371918924514" crossorigin="anonymous"></script>
@@ -28,13 +28,13 @@
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lumos">
-<meta property="og:title" content="자막 파일 만들기 | 영상·음성 받아쓰기로 SRT·VTT 자막 생성">
-<meta property="og:description" content="영상이나 음성 파일의 말을 Whisper로 받아 적어 시간이 맞춰진 자막을 만듭니다. 한국어, 영어, 일본어를 지원하고 고친 뒤 SRT나 VTT로 받습니다.">
+<meta property="og:title" content="SRT 자막 만들기 | 영상·음성의 말소리를 자막 파일로">
+<meta property="og:description" content="영상이나 음성의 말소리를 Whisper로 받아 적어 시간이 맞춰진 자막을 만듭니다. 한국어, 영어, 일본어를 지원하고 고친 뒤 SRT나 VTT로 받습니다.">
 <meta property="og:url" content="https://hwemo-chung.github.io/tools/subtitle-file/">
 <meta property="og:image" content="https://hwemo-chung.github.io/assets/og-tools.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "자막 파일 만들기", "url": "https://hwemo-chung.github.io/tools/subtitle-file/", "description": "영상이나 음성 파일의 말을 Whisper로 받아 적어 시간이 맞춰진 자막을 만듭니다. 한국어, 영어, 일본어를 지원하고 고친 뒤 SRT나 VTT로 받습니다.", "applicationCategory": "MultimediaApplication"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "자막 파일 만들기", "url": "https://hwemo-chung.github.io/tools/subtitle-file/", "description": "영상이나 음성의 말소리를 Whisper로 받아 적어 시간이 맞춰진 자막을 만듭니다. 한국어, 영어, 일본어를 지원하고 고친 뒤 SRT나 VTT로 받습니다.", "applicationCategory": "MultimediaApplication"}</script>
 </head>
 <body>
 <header class="bar">
@@ -101,6 +101,38 @@
       </div>
     </section>
   </div>
+  <section class="about-tool">
+    <h2>언어를 먼저 고르고 만드세요</h2>
+    <ol>
+      <li><strong>언어.</strong> 「한국어」, 「English」, 「日本語」 가운데 말하는 언어를 고릅니다. 지금 「자동」은 언어를 알아내지 않고 영어로 받아 적으니 쓰지 마세요.</li>
+      <li><strong>정확도.</strong> 「빠르게 · 100 MB」는 Whisper base, 「정확하게 · 300 MB」는 Whisper small 모델을 씁니다. 실제로 받는 크기는 브라우저에 따라 다르며 받는 동안 화면에 나옵니다.</li>
+      <li><strong>자막 만들기.</strong> 끝나면 표에서 글자와 시각을 고칩니다. 줄 번호를 누르면 그 줄부터 재생합니다.</li>
+    </ol>
+    <p>한 줄은 문장이 끝나거나 0.6초 넘게 쉬는 곳에서 나눕니다. 말이 이어지면 한글과 일본어는 24자, 영어는 42자, 시간은 6초를 기준으로 끊습니다.</p>
+
+    <h2>말소리를 받아 적는 자막 추출입니다</h2>
+    <p>파일의 소리를 듣고 자막을 새로 만듭니다. 화면에 박힌 글자를 읽거나 파일에 든 자막 트랙을 꺼내지는 않습니다. 화면 속 글자가 필요하면 장면을 캡처해 글자 인식(OCR) 프로그램으로 읽으세요. 유튜브 주소를 넣는 칸은 없으므로 영상이나 음성 파일이 있어야 합니다.</p>
+
+    <h2>자막 파일과 새겨 넣은 자막</h2>
+    <table class="data">
+      <thead><tr><th></th><th>자막 파일 만들기</th><th>영상에 자막 입히기</th></tr></thead>
+      <tbody>
+        <tr><td>넣는 것</td><td>영상이나 음성</td><td>영상. SRT나 VTT를 함께 넣을 수 있습니다.</td></tr>
+        <tr><td>받는 것</td><td>SRT나 VTT 글자 파일</td><td>자막을 화면에 새긴 MP4</td></tr>
+        <tr><td>받은 뒤</td><td>글자와 시각을 다시 고칠 수 있습니다.</td><td>자막을 끄거나 고칠 수 없습니다.</td></tr>
+      </tbody>
+    </table>
+    <p>유튜브처럼 자막 파일을 따로 받는 곳에는 SRT를 올리세요. 화면에 새겨야 하면 SRT를 받은 뒤 <a href="/tools/burned-captions/">영상에 자막 입히기</a>에서 「SRT 불러오기」로 넣습니다. 다른 언어가 필요하면 <a href="/tools/subtitle-translate/">자막 번역</a>에 같은 파일을 넣으세요.</p>
+
+    <h2>고친 내용이 사라지거나 소리를 못 읽을 때</h2>
+    <ul>
+      <li>「자막 만들기」를 다시 누르거나 다른 파일을 열면 표의 내용이 바뀝니다. 고친 자막은 먼저 받으세요.</li>
+      <li>시각은 00:00:05,000처럼 쉼표 아래 숫자까지 적습니다. 형식이 틀리면 칸 테두리가 붉게 바뀌고 마지막으로 읽힌 시각이 남습니다.</li>
+      <li>소리가 없거나 브라우저가 풀지 못하는 파일은 「소리를 읽지 못했습니다」가 나옵니다. MP4나 WAV로 바꿔 넣으세요.</li>
+      <li>말한 사람은 구분해 적지 않습니다. 잡음이 있는 구간은 틀리게 받아 적을 수 있으니 재생하면서 확인하세요.</li>
+    </ul>
+    <p>파일은 이 기기 안에서 처리하고 서버로 보내지 않습니다. 음성 인식 프로그램과 모델은 내려받습니다.</p>
+  </section>
 </main>
 
 <footer class="foot">

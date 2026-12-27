@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>상품 홍보 카드 만들기 | 인스타그램 피드·스토리 할인 이미지</title>
-<meta name="description" content="상품 사진과 이름, 가격, 할인율을 넣으면 1080×1350, 1080×1080, 1080×1920 SNS 홍보 이미지를 만듭니다. 상품 배경을 지우고 PNG로 받습니다.">
+<title>인스타 홍보 이미지 만들기 | 할인 이벤트 상품 카드</title>
+<meta name="description" content="상품 사진과 이름, 가격을 넣어 인스타 피드, 정사각, 스토리 크기의 할인 이벤트 이미지를 만듭니다. 상품 배경을 지우고 PNG로 받습니다.">
 <link rel="canonical" href="https://hwemo-chung.github.io/tools/promo-template/">
 <link rel="stylesheet" href="../common/tool.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3498371918924514" crossorigin="anonymous"></script>
@@ -20,13 +20,13 @@
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lumos">
-<meta property="og:title" content="상품 홍보 카드 만들기 | 인스타그램 피드·스토리 할인 이미지">
-<meta property="og:description" content="상품 사진과 이름, 가격, 할인율을 넣으면 1080×1350, 1080×1080, 1080×1920 SNS 홍보 이미지를 만듭니다. 상품 배경을 지우고 PNG로 받습니다.">
+<meta property="og:title" content="인스타 홍보 이미지 만들기 | 할인 이벤트 상품 카드">
+<meta property="og:description" content="상품 사진과 이름, 가격을 넣어 인스타 피드, 정사각, 스토리 크기의 할인 이벤트 이미지를 만듭니다. 상품 배경을 지우고 PNG로 받습니다.">
 <meta property="og:url" content="https://hwemo-chung.github.io/tools/promo-template/">
 <meta property="og:image" content="https://hwemo-chung.github.io/assets/og-tools.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "상품 홍보 카드 만들기", "url": "https://hwemo-chung.github.io/tools/promo-template/", "description": "상품 사진과 이름, 가격, 할인율을 넣으면 1080×1350, 1080×1080, 1080×1920 SNS 홍보 이미지를 만듭니다. 상품 배경을 지우고 PNG로 받습니다.", "applicationCategory": "MultimediaApplication"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "상품 홍보 카드 만들기", "url": "https://hwemo-chung.github.io/tools/promo-template/", "description": "상품 사진과 이름, 가격을 넣어 인스타 피드, 정사각, 스토리 크기의 할인 이벤트 이미지를 만듭니다. 상품 배경을 지우고 PNG로 받습니다.", "applicationCategory": "MultimediaApplication"}</script>
 </head>
 <body>
 <header class="bar">
@@ -97,6 +97,33 @@
       <canvas id="card" width="1080" height="1350" hidden></canvas>
     </section>
   </div>
+
+  <section class="about-tool">
+    <h2>할인율이 표시되지 않을 때</h2>
+    <p>「판매가」와 「정가」를 모두 넣고 정가가 판매가보다 커야 합니다. 할인율은 반올림한 정수이고, 정가에는 취소선이 그어집니다. 가격 칸은 숫자만 읽고 뒤에 「원」을 붙입니다. 19.99처럼 소수점이 있는 외화는 1,999원이 되므로 쓸 수 없습니다.</p>
+
+    <h2>인스타에 올릴 크기</h2>
+    <table class="data">
+      <thead><tr><th>단추</th><th>받는 크기</th></tr></thead>
+      <tbody>
+        <tr><td>피드 4:5</td><td>1080×1350px. 처음 선택된 값입니다.</td></tr>
+        <tr><td>정사각</td><td>1080×1080px</td></tr>
+        <tr><td>스토리 9:16</td><td>1080×1920px</td></tr>
+      </tbody>
+    </table>
+    <p>「상품 이름」은 60자까지 쓰고 두 줄까지 보입니다. 띄어쓰기 없이 길게 쓰면 넘친 글자가 잘리니 중간을 띄우세요. 「배지 문구」는 14자까지이고, 비워 두면 배지가 빠집니다.</p>
+
+    <h2>템플릿에 따라 사진이 다르게 들어갑니다</h2>
+    <ul>
+      <li>「여백」과 「색 면」은 사진 전체를 카드 안에 넣습니다. 「상품 배경 지우기」를 켜면 상품만 남기고 바닥 그림자를 넣습니다.</li>
+      <li>「사진 위주」는 위쪽을 원본 사진으로 채우며 가장자리가 잘립니다. 배경 지우기는 적용되지 않고 「상품 크기」는 100%보다 크게 할 때만 반영됩니다.</li>
+    </ul>
+    <p>카드에서 사진을 끌면 위치가 바뀝니다. 「바탕 색」을 바꾸면 글자색은 밝기에 맞춰 검정이나 흰색 계열이 됩니다. 받는 파일 이름에는 상품 이름과 크기가 들어갑니다.</p>
+
+    <h2>할인 행사 안내만 만들 수 있나요</h2>
+    <p>상품 사진이 있어야 「PNG로 받기」가 눌립니다. JPG, PNG, WebP 한 장으로 카드 한 장을 만듭니다. 글자만 있는 행사 공지는 다른 디자인 도구에서 만드세요. 연출한 배경이 필요하면 <a href="/tools/lifestyle-scene/">제품 연출 사진 만들기</a>의 결과를 올리고 「사진 위주」를 고릅니다.</p>
+    <p>사진은 서버로 보내지 않습니다. 「상품 배경 지우기」를 처음 켜면 배경 지우기 모델(파일 약 80MB)과 실행 프로그램을 내려받습니다. 투명 배경이 있는 PNG나 WebP는 그대로 씁니다.</p>
+  </section>
 </main>
 
 <footer class="foot">

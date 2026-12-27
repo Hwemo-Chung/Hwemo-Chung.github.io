@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>세로 영상으로 자르기 | 가로 영상을 9:16 쇼츠·릴스 MP4로</title>
+<title>가로 영상 세로로 변환 | 9:16 쇼츠·릴스 MP4로 자르기</title>
 <meta name="description" content="가로 영상을 9:16 세로 영상으로 자릅니다. 구간을 고르고 화면 위치를 직접 옮기거나 얼굴을 따라가게 한 뒤 소리까지 담긴 MP4로 받습니다.">
 <link rel="canonical" href="https://hwemo-chung.github.io/tools/vertical-clip/">
 <link rel="stylesheet" href="../common/tool.css">
@@ -24,7 +24,7 @@
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lumos">
-<meta property="og:title" content="세로 영상으로 자르기 | 가로 영상을 9:16 쇼츠·릴스 MP4로">
+<meta property="og:title" content="가로 영상 세로로 변환 | 9:16 쇼츠·릴스 MP4로 자르기">
 <meta property="og:description" content="가로 영상을 9:16 세로 영상으로 자릅니다. 구간을 고르고 화면 위치를 직접 옮기거나 얼굴을 따라가게 한 뒤 소리까지 담긴 MP4로 받습니다.">
 <meta property="og:url" content="https://hwemo-chung.github.io/tools/vertical-clip/">
 <meta property="og:image" content="https://hwemo-chung.github.io/assets/og-tools.png">
@@ -99,6 +99,31 @@
       </div>
     </section>
   </div>
+  <section class="about-tool">
+    <h2>결과가 1080×1920보다 작게 나오는 이유</h2>
+    <p>가로 영상은 높이를 그대로 두고 좌우를 잘라 9:16으로 만듭니다. 작은 화면을 늘리지 않으므로 결과 크기는 원본 높이를 따릅니다.</p>
+    <table class="data">
+      <thead><tr><th>원본</th><th>받는 MP4</th></tr></thead>
+      <tbody>
+        <tr><td>1280×720</td><td>406×720</td></tr>
+        <tr><td>1920×1080</td><td>608×1080</td></tr>
+        <tr><td>2560×1440</td><td>810×1440</td></tr>
+        <tr><td>3840×2160</td><td>1080×1920</td></tr>
+      </tbody>
+    </table>
+    <p>세로는 1920픽셀까지입니다. 올릴 곳에서 1080×1920을 요구하면 높이가 1920픽셀 이상인 원본을 넣으세요.</p>
+
+    <h2>상자 위치를 정하는 두 가지 방법</h2>
+    <p><strong>직접 옮기기</strong>는 상자를 둔 위치 하나가 구간 전체에 적용됩니다. 시간마다 위치를 따로 정하는 기능은 없습니다. 인물이 크게 자리를 옮기면 구간을 나눠 각각 받으세요.</p>
+    <p><strong>얼굴 따라가기</strong>는 1초에 다섯 장을 살펴 가장 큰 얼굴을 찾고, 앞뒤 약 1.6초의 위치를 평균해 상자를 움직입니다. 얼굴이 안 보이는 구간은 앞뒤 위치로 채웁니다. 상자를 끌면 「직접 옮기기」로 바뀝니다.</p>
+
+    <h2>자르는 순서와 받는 파일</h2>
+    <p>「시작」과 「끝」은 0.1초 단위로 정하고 가장 짧은 길이는 0.5초입니다. 받는 파일은 소리를 AAC로 담은 MP4이며 이름 뒤에 「-9x16」이 붙습니다. 만드는 동안 상자를 끌면 그 뒤 화면부터 새 위치가 들어가니 그대로 두세요. 말이 없는 부분이 많으면 <a href="/tools/silence-cut/">무음 구간 자르기</a>를 먼저 하세요. 자막은 세로로 자른 뒤에 <a href="/tools/burned-captions/">영상에 자막 입히기</a>에서 넣어야 글자가 잘리지 않습니다.</p>
+
+    <h2>얼굴을 놓치거나 영상이 안 열릴 때</h2>
+    <p>얼굴 찾기에는 셀피처럼 가까이 찍은 얼굴에 맞춘 BlazeFace 모델을 씁니다. 멀리 찍혀 얼굴이 작은 장면이나 옆모습, 뒷모습은 놓칠 수 있습니다. 여러 명이 나오면 장면마다 가장 큰 얼굴을 고르므로 상자가 사람 사이를 오갈 수 있습니다. 이때는 직접 옮기세요.</p>
+    <p>「이 브라우저가 이 영상 코덱을 읽지 못합니다」가 나오면 최신 Chrome이나 Edge에서 여세요. 영상은 이 기기 안에서 처리하고 서버로 보내지 않습니다. 영상 처리 프로그램과 얼굴 찾기 모델은 내려받습니다.</p>
+  </section>
 </main>
 
 <footer class="foot">
