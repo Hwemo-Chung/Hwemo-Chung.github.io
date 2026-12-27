@@ -54,11 +54,13 @@ function askPassword(wrong) {
   $('#pwHint').style.color = wrong ? 'var(--error)' : '';
   $('#pw').value = '';
   $('#pw').focus();
-  return new Promise((resolve) => { $('#pwForm').onsubmit = (e) => { e.preventDefault(); resolve($('#pw').value); }; });
+  state.busy = false; // another file may be opened instead of typing the password
+  return new Promise((resolve) => { $('#pwForm').onsubmit = (e) => { e.preventDefault(); state.busy = true; resolve($('#pw').value); }; });
 }
 
 async function convert(file) {
   state.busy = true;
+  $('#pwPanel').hidden = true;
   state.name = baseName(file);
   status(statusEl, 'PDF 읽는 도구를 불러오는 중…');
   progress(prog, 0);

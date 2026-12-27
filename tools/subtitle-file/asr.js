@@ -46,6 +46,25 @@ export async function decodeAudio(file) {
   return out;
 }
 
+// Without a language transformers.js falls back to English and Whisper then translates, so ask the model first.
+// Scores up to three 30 s windows, because a file can open with music or silence.
+async function detectLanguage({ asr, tf }, audio) {
+  const cfg = asr.model.generation_config;
+  const N = CHUNK * 16000, room = Math.max(0, audio.length - N);
+  const score = {};
+  for (const at of room ? [0, 0.5, 1] : [0]) {
+    const { input_features } = await asr.processor(audio.subarray(room * at, room * at + N));
+    const out = await asr.model({ input_features, decoder_input_ids: new tf.Tensor('int64', [BigInt(cfg.decoder_start_token_id)], [1, 1]) });
+    const row = out.logits.to('float32').data;
+    const langs = Object.entries(cfg.lang_to_id);
+    const max = Math.max(...langs.map(([, id]) => row[id]));
+    const p = langs.map(([, id]) => Math.exp(row[id] - max));
+    const sum = p.reduce((a, b) => a + b);
+    langs.forEach(([token], i) => { score[token] = (score[token] || 0) + p[i] / sum; });
+  }
+  return Object.keys(score).reduce((a, b) => (score[b] > score[a] ? b : a)).slice(2, -2);
+}
+
 export async function transcribe(file, { model = 'base', language = '', onStatus = () => {} } = {}) {
   onStatus('소리를 읽는 중입니다.', null);
   const audio = await decodeAudio(file);
@@ -53,15 +72,21 @@ export async function transcribe(file, { model = 'base', language = '', onStatus
   if (dur < 0.5) throw new Error('소리가 너무 짧습니다. 1초 넘는 파일을 고르세요.');
   onStatus('음성 인식 모델을 받는 중입니다.', 0);
   const { asr, tf } = await load(model, onStatus);
+  let heard = '';
+  if (!language) {
+    onStatus('어느 언어인지 듣는 중입니다.', 0);
+    language = await detectLanguage({ asr, tf }, audio);
+    heard = `${new Intl.DisplayNames(['ko'], { type: 'language' }).of(language)}로 `;
+  }
   const windows = dur <= CHUNK ? 1 : Math.ceil((dur - CHUNK) / (CHUNK - 2 * STRIDE)) + 1;
   let done = 0;
-  onStatus(`받아 적는 중입니다. 0 / ${windows}`, 0);
+  onStatus(`${heard}받아 적는 중입니다. 0 / ${windows}`, 0);
   const streamer = new tf.WhisperTextStreamer(asr.tokenizer, {
     skip_prompt: true,
-    on_finalize: () => { done++; onStatus(`받아 적는 중입니다. ${Math.min(done, windows)} / ${windows}`, done / windows); },
+    on_finalize: () => { done++; onStatus(`${heard}받아 적는 중입니다. ${Math.min(done, windows)} / ${windows}`, done / windows); },
   });
   const out = await asr(audio, {
-    language: language || null,
+    language,
     task: 'transcribe',
     return_timestamps: 'word',
     chunk_length_s: CHUNK,

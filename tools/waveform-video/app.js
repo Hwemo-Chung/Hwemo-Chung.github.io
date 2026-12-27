@@ -146,24 +146,26 @@ function draw(ctx, t) {
   const title = $('#title').value.trim();
   const fs = Math.round(unit * (wide ? 0.06 : 0.058));
   ctx.font = `600 ${fs}px ${FONT}`;
-  const textW = wide && state.cover ? W - unit * 0.62 - m * 2.5 : W - m * 2;
-  const lines = title ? wrap(ctx, title, textW).slice(0, 3) : [];
+  const beside = wide && state.cover;
+  const x0 = beside ? m * 0.5 + H - m : m;
+  const w = W - x0 - m;
+  const lines = title ? wrap(ctx, title, w).slice(0, 3) : [];
   const waveH = unit * (wide ? 0.26 : 0.22);
-  const coverS = state.cover ? (wide ? H - m * 2 : Math.min(W - m * 2, unit * 0.62)) : 0;
+  const below = lines.length * fs * 1.25 + (lines.length ? fs : 0) + waveH + fs * 1.6; // title, bars, clock
 
-  let x0 = m, y = m, w = W - m * 2;
-  if (wide && state.cover) {
-    cover(ctx, m, m, coverS);
-    x0 = m * 1.5 + coverS; w = W - x0 - m;
-    y = (H - (lines.length * fs * 1.25 + (lines.length ? fs : 0) + waveH + fs * 1.6)) / 2;
+  let y;
+  if (beside) {
+    cover(ctx, m, m, H - m * 2);
+    y = (H - below) / 2;
   } else {
-    const total = (coverS ? coverS + fs * 1.2 : 0) + lines.length * fs * 1.25 + (lines.length ? fs : 0) + waveH + fs * 1.6;
-    y = Math.max(m, (H - total) / 2);
+    // the cover gives way so the title, bars and clock always fit
+    const coverS = state.cover ? Math.min(w, unit * 0.62, H - m * 2 - fs * 1.2 - below) : 0;
+    y = Math.max(m, (H - below - (coverS ? coverS + fs * 1.2 : 0)) / 2);
     if (coverS) { cover(ctx, (W - coverS) / 2, y, coverS); y += coverS + fs * 1.2; }
   }
   ctx.textBaseline = 'top';
-  ctx.textAlign = wide && state.cover ? 'left' : 'center';
-  const tx = wide && state.cover ? x0 : W / 2;
+  ctx.textAlign = beside ? 'left' : 'center';
+  const tx = beside ? x0 : W / 2;
   for (const line of lines) { ctx.fillText(line, tx, y); y += fs * 1.25; }
   if (lines.length) y += fs;
 

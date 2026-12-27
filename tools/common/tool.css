@@ -143,6 +143,7 @@ input[type="color"] { width: 36px; height: 36px; padding: 2px; border: 1px solid
 /* segmented choice */
 .seg { display: inline-flex; padding: 3px; background: var(--soft-2); border-radius: 16px; gap: 2px; flex-wrap: wrap; }
 .seg button { height: 28px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--body); font-size: 13px; cursor: pointer; }
+.seg button:disabled { opacity: 0.4; cursor: not-allowed; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: #0b0912; font-weight: 600; }
 
 /* buttons */

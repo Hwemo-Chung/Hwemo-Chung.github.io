@@ -118,3 +118,9 @@ function render() {
     status(statusEl, `${done.length}장 · ${bytes(a)} → ${bytes(b)}`);
   }
 }
+
+// Safari's canvas cannot write WebP and hands back a PNG instead
+if (!document.createElement('canvas').toDataURL('image/webp').startsWith('data:image/webp')) {
+  Object.assign($('#format [data-v="image/webp"]'), { disabled: true, title: '이 브라우저는 WebP로 저장하지 못합니다' });
+  setFormat('image/jpeg');
+}

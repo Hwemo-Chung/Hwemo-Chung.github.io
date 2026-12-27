@@ -47,6 +47,7 @@ async function open(file) {
 async function processAll() {
   if (!state.src) return;
   const job = ++state.job;
+  state.clean = null; // the previous result must not be saved under the new file or settings
   $('#save').disabled = true;
   progress(bar, 0);
   status(statusEl, '잡음을 줄이는 중입니다.');
